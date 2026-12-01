@@ -10,6 +10,10 @@ Source for [jamers99.com](https://jamers99.com): a personal site with photograph
 - Albums are files in `_albums/` whose front matter lists the album's photos. One layout renders them all.
 - Photos are resized copies (600, 1200 and 2000px) in `photos/<album>/`, made by `tools/build-photos`. Originals stay in OneDrive and never go in this repo.
 
+## Old site
+
+`tools/old-site.json` records the Adobe Portfolio site: every URL, album, photo order, caption and text block. `tools/archive-old-site.py` regenerates it. `tools/fetch-old-photos.py <dest>` downloads its photos to a folder outside the repo.
+
 ## Local preview
 
 ```bash

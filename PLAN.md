@@ -1,105 +1,102 @@
 # Portfolio site plan
 
-Replace the Adobe Portfolio site at jamers99.com with a site on GitHub Pages, then cancel Adobe. This updates the Notion plan "Portfolio site plan". It is not a straight rebuild: the site becomes a personal site where photography is the biggest section, not the only one.
+Replace the Adobe Portfolio site at jamers99.com with a site on GitHub Pages, then cancel Adobe. This updates the Notion plan "Portfolio site plan". It is not a straight rebuild: the old site describes James as "a photographer by hobby and a software developer by trade", but only shows the photography. The new site shows both.
 
-## The one real deadline
+## What the old site has (surveyed Dec 2026)
 
-The Portfolio site disappears when Adobe is cancelled, and with it the album order, captions, intro text and URLs. Nothing in OneDrive records those. So step 1 is archiving the live site. Everything else can move at whatever pace suits.
+The full inventory is in [`tools/old-site.json`](tools/old-site.json), made by `tools/archive-old-site.py`. It records every URL, album, photo order, caption, year and text block.
+
+- **Nav:** Home, Washington, Asia, Europe, More. Social links to Twitter (`_jamers99`), Instagram, YouTube and GitHub. Footer "© James Esh". The logo is a PNG of the name.
+- **Home:** "Welcome …to where I share a few of the photos I've captured along the way", a line of faith and gratitude citing I Corinthians 13, and 12 featured photos.
+- **Regions**, each with a one-line blurb:
+  - Washington ("I could work from anywhere, so why not work from somewhere cool for a bit?"): Rainier 70, Baker 59, Colchuck 32, Diablo 25, Monte Cristo 5, Elk Sighting 19 (all 2020)
+  - Asia ("More photos coming soon..."): Alauddin 63 (2021), Kayrakkum 26 and Iskanderkul 2 (2017)
+  - Europe ("More photos coming... eventually"): Switzerland 14, France 14 (2022)
+  - More: Elk Country PA 34 (2022), El Salvador 44 (2022), Van 17 (2021), About
+- **425 album photos.** Captions: El Salvador 33 (it reads as a trip story), Van 17 (a build log), Rainier 10, Switzerland 5, a few elsewhere.
+- **About** (`/about-me`): "Hey, I'm James. //TODO 😬", with one photo credited to Doniyor (instagram.com/doniyorniazov).
+- **URLs:** `/home`, `/washington`, `/asia`, `/europe`, `/more`, `/rainier-sunset`, `/baker-sunset`, `/colchuck`, `/lake-diablo`, `/monte-cristo`, `/elk-sighting`, `/alauddin`, `/kayrakkum`, `/iskanderkul`, `/switzerland`, `/france`, `/elk`, `/el-salvador`, `/van`, `/about-me`.
+
+## Photos: take them from the live site
+
+Adobe serves each photo at a fixed set of sizes, and the original filenames are gone, so matching against OneDrive would be slow and error-prone. The copies on the site are good enough to use directly:
+
+- 12 albums are served at 1920px wide (about 850KB each, high quality).
+- Switzerland, France, Van and the home page photos are served at 3840px.
+- EXIF data is already stripped, so there is no location data to worry about.
+
+`tools/fetch-old-photos.py` downloads every photo in album order, outside the repo. It has been tested on two albums. Its output is the source for the site. OneDrive is now only needed to swap in a sharper original for an occasional favourite, and for new albums.
+
+Every photo is committed at three widths, made by `tools/build-photos` (ImageMagick or libvips, quality about 82) and served with `srcset`:
+
+| name | long edge                    | approx. size |
+|------|------------------------------|--------------|
+| sm   | 600px                        | 50KB         |
+| md   | 1200px                       | 200KB        |
+| lg   | 2000px, or the source if smaller | 400KB    |
+
+That is about 280MB in total, well inside the GitHub Pages limits (1GB site, 100MB per file, about 100GB of traffic a month). There is no Git LFS (Pages will not serve it). Sizes and quality are fixed before the first bulk commit, because git keeps every version of every image forever. Each album goes in its own commit.
 
 ## Shape of the new site
 
 ```
-/                 Home: who I am in two lines, a few strong photos, links into each section
-/photography      All regions and albums (new page; the old site had no single index)
-/washington …     Region pages, same URLs as now
-/rainier-… …      Album pages, same URLs as now
-/projects         Things I've built or worked on (new)
-/about            A real About page (currently "//TODO")
+/                 Home: two lines on who James is, featured photos, links into each section
+/photography      New index of every region and album
+/washington …     Region pages, same URLs
+/rainier-sunset … Album pages, same URLs
+/projects         New: software and things built
+/about-me         A real About page, same URL
 ```
 
-Possible later section: **/notes** for trip write-ups or short posts. With Jekyll (below) this costs almost nothing to add, so it can wait until there is something to put in it.
-
-The top navigation becomes Photography · Projects · About, instead of the region menu. Region and album pages keep their old URLs so existing links still work.
-
-What goes in Projects and About is the main open question (see the end).
+- The top nav becomes **Photography · Projects · About**. `/home` keeps working.
+- **Projects:** each entry has a title, one line, an image and a link. The Van build log is a natural first entry and keeps its `/van` page. Software projects are the main gap, and only James can fill it.
+- **Album layouts:** a grid with a lightbox for most albums. Albums with many captions (El Salvador, Van) get a "story" layout with photos and captions in sequence, the way they read now.
+- **Possible later:** `/notes` for trip write-ups. It costs almost nothing to add with Jekyll, so it can wait until there is content.
 
 ## Technical approach
 
-**Jekyll, built by GitHub Pages itself.** Pages builds Jekyll sites on push with no Actions or local tooling. This beats hand-written HTML plus a custom generator:
-
-- Each album is one file in `_albums/` with front matter: title, region, URL, cover photo, and its list of photos and captions. One layout renders every album.
-- Regions, Projects and Notes use the same pattern.
-- `permalink:` in front matter keeps each old URL exactly. Any URL that has to change gets a redirect with `jekyll-redirect-from`, which Pages supports.
-- `jekyll-sitemap` and `jekyll-seo-tag` give a sitemap and Open Graph tags for free.
-
-**Front end:** one stylesheet and a small lightbox script with keyboard, swipe and next/previous. No framework. Light and dark themes, explicit image sizes so the layout does not jump, and `loading="lazy"` on grids.
-
-**Images:** three JPEG widths per photo, served with `srcset` so phones do not download desktop images:
-
-| name | long edge | approx. size |
-|------|-----------|--------------|
-| sm   | 600px     | 50KB         |
-| md   | 1200px    | 200KB        |
-| lg   | 2000px    | 400KB        |
-
-That is about 650KB per photo, so 260 to 450MB for 400 to 700 photos. GitHub Pages allows a 1GB site, 100MB per file and about 100GB of traffic a month, so there is room. GPS data is stripped. Camera and lens details are kept in the album data in case they are worth showing. No Git LFS (Pages will not serve it) and no originals in the repo.
-
-**Keep the repo from bloating:** git keeps every version of every image forever. The resize script therefore skips photos that already have output files, and settings (sizes, quality) are fixed before the first bulk commit. Each album goes in its own commit.
-
-## Getting the photos
-
-The photos are in OneDrive, which rclone reaches on James's Linux machine. This cloud container cannot reach OneDrive, and also cannot reach jamers99.com.
-
-**Recommendation: attach the Linux machine to a Claude session for the photo work.** Finding the right OneDrive folders, matching them to what is actually on the site and checking the output is exploratory. It goes much faster if Claude can look around directly than if James runs scripts blind and reports back. The site code can still be written in a cloud session.
-
-The pipeline:
-
-1. **Archive** the live site with `wget --mirror` (pages and the images Adobe serves) into a folder outside the repo. This captures album order, captions, intro text and the exact URL list.
-2. **Locate** the source JPEGs in OneDrive and copy them down with `rclone copy`, one folder per album.
-3. **Match** each photo on the site to its source file. This uses filenames if Adobe kept them, otherwise an image-similarity check against the archived copies. Any photo with no source in OneDrive falls back to the Adobe-served copy, which is about 1920px and good enough.
-4. **Resize** with `tools/build-photos` (libvips), which writes the three sizes into `photos/<album>/` and the photo list into the album's front matter.
-5. **Review, commit and push** one album at a time.
+- **Jekyll, built by GitHub Pages.** No Actions and no local build is needed to deploy.
+- **Content:** albums are files in `_albums/` with front matter (title, region, year, cover, photos and captions), generated from `old-site.json`. One layout renders every album. Regions and projects use the same pattern.
+- **URLs and metadata:** `permalink:` keeps every old URL. `jekyll-redirect-from` handles anything renamed. `jekyll-sitemap` and `jekyll-seo-tag` provide the sitemap and Open Graph tags.
+- **Front end:** one stylesheet and a small lightbox (keyboard, swipe, next and previous). No framework. Light and dark themes, explicit image sizes, `loading="lazy"`.
+- **Check:** a script confirms that every URL in `old-site.json` exists in the built site.
 
 ## Steps
 
-### 1. Preserve (do first)
-- [ ] Mirror jamers99.com to a local folder and keep it with the originals in OneDrive
-- [ ] From the mirror, list every URL, album, photo order and caption in `tools/old-site.json`
+### 1. Preserve (urgent part done)
+- [x] Inventory of the live site committed (`tools/old-site.json`)
+- [ ] Download all photos with `tools/fetch-old-photos.py` (about 500MB). Keep a copy in OneDrive as the archive of what was published.
 
 ### 2. Decide
 - [ ] Projects and About content (see open questions)
-- [ ] Visual direction: a quick mockup of the home page and one album page before building everything
+- [ ] Visual direction: mock up the home page and one album page before building everything
 
-### 3. Build the site (cloud session is fine)
+### 3. Build (all of this can happen in a cloud session)
+- [ ] `tools/build-photos`: resize into `photos/<album>/{sm,md,lg}/` and write the album front matter
 - [ ] Jekyll skeleton: config, layouts, nav, footer, styles, lightbox
-- [ ] Home, Photography index, region and album layouts, using one album with placeholder images
+- [ ] Home, Photography index, region pages, album grid and story layouts
 - [ ] Projects and About pages
-- [ ] 404 page, favicon, `CNAME`
-- [ ] A check that every URL in `old-site.json` exists in the built site
+- [ ] 404 page, favicon, `CNAME`, old-URL check
+- [ ] Commit photos album by album
 
-### 4. Photos (on James's machine)
-- [ ] Find the OneDrive folders and copy them down with rclone
-- [ ] Match photos to the site, then run `tools/build-photos`
-- [ ] Commit album by album and check each one in the preview
-
-### 5. Go live
-- [ ] Turn on Pages for `main` and review the whole site at jamers99.github.io
+### 4. Go live
+- [ ] Turn on Pages for `main` and review the site at jamers99.github.io
 - [ ] Verify jamers99.com under GitHub account settings → Pages, which protects the domain from takeover
 - [ ] A day ahead, lower the DNS TTL at the registrar
 - [ ] Set the custom domain in repo settings and point DNS at GitHub Pages (4 A and 4 AAAA records for the apex, a `www` CNAME to jamers99.github.io)
 - [ ] Turn on "Enforce HTTPS" once the certificate is issued
 - [ ] Run the old-URL check against the live domain
 
-### 6. Wrap up
+### 5. Wrap up
 - [ ] Disconnect the domain from Adobe Portfolio
 - [ ] Tick off the Notion task so the Adobe cancellation can go ahead
 
 ## Open questions
 
-1. **What else should the site cover?** Projects could be software, things built, the van build, or something else entirely. Each entry would be a title, one line, an image and a link. Which items, and is any of it private or work-confidential?
-2. **About page:** how personal? Short bio and contact, or more?
-3. **Notes or trip write-ups:** wanted now, later or never?
-4. Which OneDrive folders hold the Portfolio photos?
-5. Where is the domain registered?
-6. Social links: keep Twitter/X? Add email or LinkedIn?
-7. Any albums to drop, merge, rename or reorder? Renamed albums get redirects.
+1. **Projects:** which software projects (and anything else) should be listed? Is any of it work-confidential?
+2. **About:** how personal? Keep the faith line from the home page, add a short bio, contact details?
+3. **Home text:** keep the current welcome and I Corinthians 13 lines, or rewrite for the broader site?
+4. **Social links:** keep Twitter/X? Add email or LinkedIn?
+5. **Albums:** any to drop, merge or reorder? Iskanderkul has only 2 photos and Monte Cristo has 5.
+6. **Logo:** keep the PNG name logo, or set the name in type?
+7. Where is the domain registered?

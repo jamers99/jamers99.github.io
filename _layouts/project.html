@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% include header.html %}
+<main class="proj">
+  {%- if page.screenshot %}
+  <figure class="shot" data-full="{{ page.screenshot }}"><img src="{{ page.screenshot }}" alt="{{ page.title }}"></figure>
+  {%- endif %}
+  <div class="proj-body">
+    <a class="back" href="/projects/">← Projects</a>
+    <h1>{{ page.title }}</h1>
+    <p class="dek">{{ page.line }}</p>
+    {%- if page.links %}
+    <div class="btns">{% for l in page.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>
+    {%- endif %}
+    {%- if page.facts %}
+    <dl class="facts">{% for f in page.facts %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}</dl>
+    {%- endif %}
+    <div class="prose">{{ content }}</div>
+  </div>
+</main>

@@ -1,0 +1,15 @@
+{%- assign sec = page.section | default: page.slug | default: "home" -%}
+<header class="hdr{% if include.over %} over{% endif %}">
+  <nav aria-label="Main">
+    <a href="/"{% if sec == "home" %} aria-current="page"{% endif %}>Home</a>
+    <a href="/photography"{% if sec == "photography" %} aria-current="page"{% endif %}>Photography</a>
+    <a href="/projects/"{% if sec == "projects" %} aria-current="page"{% endif %}>Projects</a>
+    <a href="/about-me"{% if sec == "about" %} aria-current="page"{% endif %}>About</a>
+  </nav>
+  <a class="logo" href="/"><img src="/assets/img/logo.png" alt="jamers99" width="600" height="157"></a>
+  <div class="social">
+    {%- for s in site.social %}
+    <a href="{{ s.url }}" aria-label="{{ s.name }}" rel="me">{% include icon.html name=s.name %}</a>
+    {%- endfor %}
+  </div>
+</header>

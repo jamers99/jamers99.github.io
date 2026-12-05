@@ -1,0 +1,11 @@
+{%- comment -%} A full-width photo with the header over it. Params: name (photos/heroes/<name>.jpg), title, line, short, alt {%- endcomment -%}
+<div class="hero{% if include.short %} short{% endif %}">
+  <img src="/photos/heroes/md/{{ include.name }}.jpg"
+       srcset="/photos/heroes/sm/{{ include.name }}.jpg 600w, /photos/heroes/md/{{ include.name }}.jpg 1200w, /photos/heroes/lg/{{ include.name }}.jpg 2000w"
+       sizes="100vw" alt="{{ include.alt }}" fetchpriority="high">
+  {% include header.html over=true %}
+  <div class="hero-c">
+    <h1>{{ include.title }}</h1>
+    {% if include.line %}<p>{{ include.line }}</p>{% endif %}
+  </div>
+</div>

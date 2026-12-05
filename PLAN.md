@@ -74,7 +74,8 @@ The current site, finished properly, with colours taken from the photos:
 
 ### 1. Preserve (urgent part done)
 - [x] Inventory of the live site committed (`tools/old-site.json`)
-- [ ] Download all photos with `tools/fetch-old-photos.py` (about 500MB). Keep a copy in OneDrive as the archive of what was published.
+- [x] Download all photos with `tools/fetch-old-photos.py` (477MB)
+- [ ] James: run it on your machine too and keep the copy in OneDrive as the archive of what was published
 
 ### 2. Decide
 - [x] Visual direction (see "Design direction")
@@ -82,19 +83,21 @@ The current site, finished properly, with colours taken from the photos:
 - [ ] James writes the three project pages and About
 - [ ] Confirm which other GitHub repos to list
 
-### 3. Build (all of this can happen in a cloud session)
-- [ ] `tools/build-photos`: resize into `photos/<album>/{sm,md,lg}/` and write the album front matter
-- [ ] Jekyll skeleton: config, layouts, nav, footer, styles, lightbox
-- [ ] Home, Photography index, region pages, album grid and story layouts
-- [ ] Projects and About pages
-- [ ] 404 page, favicon, `CNAME`, old-URL check
-- [ ] Commit photos album by album
+### 3. Build (done Dec 2026)
+- [x] `tools/build-photos`: resize into `photos/<album>/{sm,md,lg}/`, sample the palette, write the album front matter
+- [x] Jekyll skeleton: config, layouts, nav, footer, styles, lightbox
+- [x] Home, Photography index, region pages, album grid and story layouts (El Salvador and Van)
+- [x] Projects (Biblia Chronos, Benevia, jamers99.com, Lectio, Ned) and About pages, with writing prompts
+- [x] 404 page, favicon, old-URL check (`tools/check-urls.py`: 21 of 21)
+- [x] Photos committed album by album (218MB)
+- [ ] Merge the build branch into `main`
 
 ### 4. Go live
 - [ ] Turn on Pages for `main` and review the site at jamers99.github.io
+- [ ] Replace the writing prompts (search for `{: .todo}`)
 - [ ] Verify jamers99.com under GitHub account settings → Pages, which protects the domain from takeover
 - [ ] A day ahead, lower the DNS TTL at the registrar
-- [ ] Set the custom domain in repo settings and point DNS at GitHub Pages (4 A and 4 AAAA records for the apex, a `www` CNAME to jamers99.github.io)
+- [ ] Set the custom domain in repo settings (this adds a `CNAME` file; don't add it earlier, or jamers99.github.io redirects to the old site) and point DNS at GitHub Pages (4 A and 4 AAAA records for the apex, a `www` CNAME to jamers99.github.io)
 - [ ] Turn on "Enforce HTTPS" once the certificate is issued
 - [ ] Run the old-URL check against the live domain
 
@@ -107,7 +110,7 @@ The current site, finished properly, with colours taken from the photos:
 1. **Projects:** list Ned (it's a family app), and what are plain-transit, new-vision-for-health, hb-vision-theatre, home-planner and productivity? How much can the Benevia page say?
 2. **About:** how personal? Keep the faith line from the home page, add a short bio, contact details?
 3. **Home text:** keep the current welcome and I Corinthians 13 lines, or rewrite for the broader site?
-4. **Social links:** keep Twitter/X? Add email or LinkedIn?
+4. **Social links:** the new header has Instagram, YouTube and GitHub; Twitter/X is left off. Add it back, or add email or LinkedIn?
 5. **Albums:** any to drop, merge or reorder? Iskanderkul has only 2 photos and Monte Cristo has 5.
 6. **Logo:** keep the PNG name logo, or set the name in type?
 7. Where is the domain registered?

@@ -1,0 +1,42 @@
+title: jamers99
+author: James Esh
+description: A photographer by hobby and a software developer by trade.
+url: https://jamers99.com
+lang: en_US
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# The site's own colours; each page can override them with `palette:` in its front matter.
+palette:
+  ground: "#1f1f1f"
+  accent: "#d9b8c0"
+  soft: "#b4b4b4"
+
+social:
+  - {name: Instagram, url: "https://www.instagram.com/jamers99/"}
+  - {name: YouTube, url: "https://www.youtube.com/channel/UCAxyQvYdwdOe8TY59np3kOg/videos"}
+  - {name: GitHub, url: "https://github.com/jamers99"}
+
+defaults:
+  - scope: {path: ""}
+    values: {image: /photos/heroes/md/home.jpg}
+  - scope: {path: "", type: albums}
+    values: {layout: album, section: photography}
+  - scope: {path: "", type: regions}
+    values: {layout: region, section: photography}
+  - scope: {path: "", type: projects}
+    values: {layout: project, section: projects}
+
+collections:
+  albums: {output: true, permalink: "/:name"}
+  regions: {output: true, permalink: "/:name"}
+  projects: {output: true, permalink: "/projects/:name"}
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+exclude: [README.md, PLAN.md, Gemfile, Gemfile.lock, tools, vendor, .bundle]

@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% include header.html %}
+<main class="about">
+  <figure data-full="/photos/about-me/lg/001.jpg" data-caption="Photo by Doniyor">
+    <img src="/photos/about-me/md/001.jpg" srcset="/photos/about-me/sm/001.jpg 600w, /photos/about-me/md/001.jpg 1200w, /photos/about-me/lg/001.jpg 1920w" sizes="(max-width: 800px) 100vw, 420px" width="1920" height="1920" alt="James">
+    <figcaption>Photo by <a href="https://www.instagram.com/doniyorniazov">Doniyor</a></figcaption>
+  </figure>
+  <div>
+    <h1>{{ page.title }}</h1>
+    <div class="prose">{{ content }}</div>
+  </div>
+</main>

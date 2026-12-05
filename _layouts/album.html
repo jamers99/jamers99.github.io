@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{%- assign region = site.regions | where: "slug", page.region | first -%}
+{% include header.html %}
+<main>
+  <div class="title">
+    <a class="back" href="{{ region.url }}">← {{ region.title }}</a>
+    <h1>{{ page.title }}</h1>
+    <p class="sub">{{ page.year }} · {{ page.photos.size }} photo{% if page.photos.size != 1 %}s{% endif %}</p>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  </div>
+  {{ content }}
+  <div class="gallery">
+  {%- if page.story -%}
+    {%- assign open = false -%}
+    {%- for p in page.photos -%}
+      {%- if p.caption -%}
+        {%- if open %}</div>{% assign open = false %}{% endif %}
+        <div class="story">{% include photo.html album=page.slug p=p story=true %}</div>
+      {%- else -%}
+        {%- unless open %}<div class="mosaic">{% assign open = true %}{% endunless %}
+        {% include photo.html album=page.slug p=p %}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if open %}</div>{% endif %}
+  {%- else %}
+    <div class="mosaic">
+    {%- for p in page.photos %}
+      {% include photo.html album=page.slug p=p %}
+    {%- endfor %}
+    </div>
+  {%- endif %}
+  </div>
+  {%- assign others = region.albums | where_exp: "s", "s != page.slug" %}
+  {%- if others.size > 0 %}
+  <section class="wrap more">
+    <h2>More from {{ region.title }}</h2>
+    <div class="cards">
+    {%- for s in others %}
+      {%- assign a = site.albums | where: "slug", s | first %}
+      {% include card.html a=a %}
+    {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</main>

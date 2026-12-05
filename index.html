@@ -1,0 +1,44 @@
+---
+layout: default
+redirect_from: /home
+section: home
+---
+{% include hero.html name="home" title="Welcome" line="…to where I share a few of the photos I've captured, and a few things I've built, along the way." alt="A lone fir against a pink dusk sky over misty ridges" %}
+<main>
+  <div class="intro">
+    <div>
+      <h2>By trade</h2>
+      <p>Software developer at <a href="/projects/benevia">Benevia</a>. In my own time I build things like <a href="/projects/biblia-chronos">Biblia Chronos</a> and small tools for Linux.</p>
+    </div>
+    <div>
+      <h2>By hobby</h2>
+      <p>"Oh the places you'll go..." Travel, photography, and work have taken me to places that make me more grateful for the awesome God I serve.</p>
+      <p class="ref">I Corinthians 13</p>
+    </div>
+  </div>
+
+  <section class="blk">
+    <div class="sh">
+      <h2>Projects</h2>
+      <div class="sh-r"><a href="/projects/">All projects →</a><button class="cb" type="button" data-d="-1" aria-label="Previous projects">‹</button><button class="cb" type="button" data-d="1" aria-label="More projects">›</button></div>
+    </div>
+    <div class="car">
+    {%- assign projects = site.projects | sort: "order" %}
+    {%- for p in projects %}
+      {% include tile.html url=p.url title=p.title line=p.short img=p.tile pos=p.tile_pos pal=p.palette tag=p.tag %}
+    {%- endfor %}
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="sh"><h2>Photography</h2><a href="/photography">{{ site.albums.size }} albums →</a></div>
+    <div class="tiles">
+    {%- assign regions = site.regions | sort: "order" %}
+    {%- for r in regions %}
+      {%- capture line %}{{ r.albums.size }} album{% if r.albums.size != 1 %}s{% endif %}{% endcapture %}
+      {%- assign img = "/photos/heroes/md/" | append: r.slug | append: ".jpg" %}
+      {% include tile.html url=r.url title=r.title line=line img=img pal=r.palette %}
+    {%- endfor %}
+    </div>
+  </section>
+</main>

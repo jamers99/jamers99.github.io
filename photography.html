@@ -1,0 +1,25 @@
+---
+layout: default
+title: Photography
+section: photography
+description: Photos from Washington, Central Asia, Europe and a few other places.
+---
+{% include header.html %}
+<main>
+  <div class="title">
+    <h1>Photography</h1>
+    <p class="sub">{{ site.albums.size }} albums from {{ site.regions.size }} places</p>
+  </div>
+  {%- assign regions = site.regions | sort: "order" %}
+  {%- for r in regions %}
+  <section class="wrap region" style="--ra:{{ r.palette.accent }}">
+    <div class="sh"><h2><a href="{{ r.url }}">{{ r.title }}</a></h2>{% if r.description != "" %}<span>{{ r.description }}</span>{% endif %}</div>
+    <div class="cards">
+    {%- for s in r.albums %}
+      {%- assign a = site.albums | where: "slug", s | first %}
+      {% include card.html a=a %}
+    {%- endfor %}
+    </div>
+  </section>
+  {%- endfor %}
+</main>

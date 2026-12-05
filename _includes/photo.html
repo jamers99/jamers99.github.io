@@ -1,0 +1,13 @@
+{%- comment -%} One photo from an album as a figure the lightbox can open. Params: album, p (the photo), story {%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign base = "/photos/" | append: include.album -%}
+{%- assign long = p.w | at_least: p.h -%}
+{%- assign smw = p.w | times: 600 | divided_by: long | at_most: p.w -%}
+{%- assign mdw = p.w | times: 1200 | divided_by: long | at_most: p.w -%}
+{%- assign ar = p.w | times: 1.0 | divided_by: p.h -%}
+<figure{% unless include.story %} style="--ar:{{ ar | round: 4 }}"{% endunless %} data-full="{{ base }}/lg/{{ p.src }}"{% if p.caption %} data-caption="{{ p.caption | escape }}"{% endif %}>
+  <img src="{{ base }}/md/{{ p.src }}" srcset="{{ base }}/sm/{{ p.src }} {{ smw }}w, {{ base }}/md/{{ p.src }} {{ mdw }}w, {{ base }}/lg/{{ p.src }} {{ p.w }}w"
+       sizes="{% if include.story %}(max-width: 1100px) 100vw, 1100px{% else %}(max-width: 700px) {{ ar | times: 180 | round }}px, {{ ar | times: 380 | round }}px{% endif %}"
+       width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.caption | default: page.title | escape }}" loading="lazy" decoding="async">
+  {%- if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}
+</figure>

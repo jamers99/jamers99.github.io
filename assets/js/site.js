@@ -1,0 +1,84 @@
+// jamers99.com: the photo viewer and the projects carousel. The site works without it.
+
+// ---------- lightbox ----------
+// Any <figure data-full="..."> opens full size. Arrows, swipe and Esc move through
+// the figures on the same page.
+(() => {
+  const lb = document.querySelector(".lb");
+  if (!lb) return;
+  const img = lb.querySelector("img"), cap = lb.querySelector(".lb-cap"), num = lb.querySelector(".lb-n");
+  let figs = [], i = 0, opener = null;
+
+  function show(n) {
+    i = (n + figs.length) % figs.length;
+    const f = figs[i];
+    img.src = f.dataset.full;
+    img.alt = f.querySelector("img")?.alt || "";
+    cap.textContent = f.dataset.caption || "";
+    num.textContent = figs.length > 1 ? `${i + 1} / ${figs.length}` : "";
+    // Warm the next photo so arrowing through feels instant.
+    const next = figs[(i + 1) % figs.length];
+    if (next) new Image().src = next.dataset.full;
+  }
+  function open(f) {
+    figs = [...document.querySelectorAll("figure[data-full]")];
+    opener = f;
+    show(figs.indexOf(f));
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    lb.querySelector(".lb-x").focus();
+  }
+  function close() {
+    lb.hidden = true;
+    img.removeAttribute("src");
+    document.body.classList.remove("lb-open");
+    opener?.querySelector("img")?.focus?.();
+  }
+
+  document.addEventListener("click", (e) => {
+    if (!lb.hidden) {
+      if (e.target.closest(".lb-p")) show(i - 1);
+      else if (e.target.closest(".lb-nx")) show(i + 1);
+      else if (e.target !== img) close();
+      return;
+    }
+    const f = e.target.closest("figure[data-full]");
+    if (f && !e.target.closest("a")) { e.preventDefault(); open(f); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) {
+      const f = e.target.closest?.("figure[data-full]");
+      if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(f); }
+      return;
+    }
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(i - 1);
+    else if (e.key === "ArrowRight") show(i + 1);
+    else if (e.key === "Tab") { e.preventDefault(); lb.querySelector(".lb-x").focus(); }
+  });
+  let x0 = null;
+  lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+    x0 = null;
+  });
+  // Make photos reachable from the keyboard.
+  document.querySelectorAll("figure[data-full]").forEach((f) => { f.tabIndex = 0; f.setAttribute("role", "button"); });
+})();
+
+// ---------- carousel ----------
+document.querySelectorAll(".car").forEach((car) => {
+  const btns = car.closest("section")?.querySelectorAll(".cb") || [];
+  const update = () => {
+    const max = car.scrollWidth - car.clientWidth;
+    btns.forEach((b) => {
+      b.hidden = max < 4;
+      b.disabled = b.dataset.d < 0 ? car.scrollLeft < 4 : car.scrollLeft > max - 4;
+    });
+  };
+  btns.forEach((b) => b.addEventListener("click", () => car.scrollBy({ left: b.dataset.d * car.clientWidth * 0.75 })));
+  car.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(car);
+});

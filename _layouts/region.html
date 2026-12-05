@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{% include hero.html name=page.slug title=page.title line=page.description short=true alt=page.title %}
+<main class="wrap">
+  <div class="cards">
+  {%- for s in page.albums %}
+    {%- assign a = site.albums | where: "slug", s | first %}
+    {% include card.html a=a %}
+  {%- endfor %}
+  </div>
+</main>

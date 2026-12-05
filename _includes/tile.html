@@ -1,0 +1,10 @@
+{%- comment -%} A tall tile: image or initial, title in its own accent, a short line. Params: url, title, line, img, pos, pal, tag {%- endcomment -%}
+<a class="tile" href="{{ include.url }}" style="--tg:{{ include.pal.ground }};--ta:{{ include.pal.accent }}">
+  {%- if include.img %}
+  <img src="{{ include.img }}"{% if include.img contains "/md/" %} srcset="{{ include.img | replace: '/md/', '/sm/' }} 600w, {{ include.img }} 1200w" sizes="(max-width: 700px) 64vw, 25vw"{% endif %} alt="" loading="lazy"{% if include.pos %} style="object-position:{{ include.pos }}"{% endif %}>
+  {%- else %}
+  <span class="initial" aria-hidden="true">{{ include.title | slice: 0 }}</span>
+  {%- endif %}
+  {%- if include.tag %}<em>{{ include.tag }}</em>{% endif %}
+  <span class="t">{{ include.title }}<small>{{ include.line }}</small></span>
+</a>

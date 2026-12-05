@@ -90,10 +90,11 @@ The current site, finished properly, with colours taken from the photos:
 - [x] Projects (Biblia Chronos, Benevia, jamers99.com, Lectio, Ned) and About pages, with writing prompts
 - [x] 404 page, favicon, old-URL check (`tools/check-urls.py`: 21 of 21)
 - [x] Photos committed album by album (218MB)
-- [ ] Merge the build branch into `main`
+- [x] Merge the build branch into `main`
 
 ### 4. Go live
-- [ ] Turn on Pages for `main` and review the site at jamers99.github.io
+- [x] Make the repo public and turn on Pages for `main`
+- [ ] Review the site at jamers99.github.io
 - [ ] Replace the writing prompts (search for `{: .todo}`)
 - [ ] Verify jamers99.com under GitHub account settings → Pages, which protects the domain from takeover
 - [ ] A day ahead, lower the DNS TTL at the registrar

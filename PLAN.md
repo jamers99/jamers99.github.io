@@ -37,28 +37,37 @@ Every photo is committed at three widths, made by `tools/build-photos` (ImageMag
 
 That is about 280MB in total, well inside the GitHub Pages limits (1GB site, 100MB per file, about 100GB of traffic a month). There is no Git LFS (Pages will not serve it). Sizes and quality are fixed before the first bulk commit, because git keeps every version of every image forever. Each album goes in its own commit.
 
-## Shape of the new site
+## Design direction (chosen Dec 2026)
+
+Mockups: https://claude.ai/artifact/1qctBcN3XPq3tpR2XYPKR5 (earlier rounds are in its version history).
+
+The current site, finished properly, with colours taken from the photos:
+
+- **Kept from the old site:** charcoal background (#1f1f1f), full-screen dusk hero with "Welcome", large serif titles (Instrument Serif, with Inter for text), the rounded `jamers99` wordmark centred in the header, edge-to-edge photo mosaics, the footer note.
+- **Colours from photos:** each region, album and project page samples a palette from its lead photo or screenshot (a dark ground, a readable accent, a soft text colour) and sets three CSS variables. No colour codes are shown on the page. Any page can override its palette in front matter.
+- **Home:** hero, then "By trade" / "By hobby", then three featured projects, a row of smaller GitHub projects, then the four regions, each tinted by its photo.
+- **Projects:** a project page template with a screenshot, a one-line description, links, a fact strip (started, built with, size, license) and James's write-up.
+  - Featured: **Biblia Chronos** (bibliachronos.org), **Benevia** (day job), **jamers99.com** (this site: leaving Adobe after moving to Linux).
+  - Smaller: Lectio, the Omarchy GIF picker, Ned, Hill Chart. Others to be confirmed.
+- **URLs:** every old URL is kept. The nav becomes Home · Photography · Projects · About, and `/home` redirects to `/`.
 
 ```
-/                 Home: two lines on who James is, featured photos, links into each section
-/photography      New index of every region and album
-/washington …     Region pages, same URLs
-/rainier-sunset … Album pages, same URLs
-/projects         New: software and things built
-/about-me         A real About page, same URL
+/                         Home
+/photography              Index of every region and album
+/washington …             Region pages, same URLs
+/rainier-sunset …         Album pages, same URLs
+/projects                 Project index
+/projects/<name>          Project pages
+/about-me                 A real About page, same URL
 ```
-
-- The top nav becomes **Photography · Projects · About**. `/home` keeps working.
-- **Projects:** each entry has a title, one line, an image and a link. The Van build log is a natural first entry and keeps its `/van` page. Software projects are the main gap, and only James can fill it.
-- **Album layouts:** a grid with a lightbox for most albums. Albums with many captions (El Salvador, Van) get a "story" layout with photos and captions in sequence, the way they read now.
-- **Possible later:** `/notes` for trip write-ups. It costs almost nothing to add with Jekyll, so it can wait until there is content.
 
 ## Technical approach
 
 - **Jekyll, built by GitHub Pages.** No Actions and no local build is needed to deploy.
 - **Content:** albums are files in `_albums/` with front matter (title, region, year, cover, photos and captions), generated from `old-site.json`. One layout renders every album. Regions and projects use the same pattern.
 - **URLs and metadata:** `permalink:` keeps every old URL. `jekyll-redirect-from` handles anything renamed. `jekyll-sitemap` and `jekyll-seo-tag` provide the sitemap and Open Graph tags.
-- **Front end:** one stylesheet and a small lightbox (keyboard, swipe, next and previous). No framework. Light and dark themes, explicit image sizes, `loading="lazy"`.
+- **Front end:** one stylesheet and a small lightbox (keyboard, swipe, next and previous). No framework. Dark theme, explicit image sizes, `loading="lazy"`.
+- **Palettes:** `tools/build-photos` samples them (median cut), lightens the accent until it reads clearly on the ground, and writes them into front matter.
 - **Check:** a script confirms that every URL in `old-site.json` exists in the built site.
 
 ## Steps
@@ -68,8 +77,10 @@ That is about 280MB in total, well inside the GitHub Pages limits (1GB site, 100
 - [ ] Download all photos with `tools/fetch-old-photos.py` (about 500MB). Keep a copy in OneDrive as the archive of what was published.
 
 ### 2. Decide
-- [ ] Projects and About content (see open questions)
-- [ ] Visual direction: mock up the home page and one album page before building everything
+- [x] Visual direction (see "Design direction")
+- [x] Featured projects: Biblia Chronos, Benevia, jamers99.com
+- [ ] James writes the three project pages and About
+- [ ] Confirm which other GitHub repos to list
 
 ### 3. Build (all of this can happen in a cloud session)
 - [ ] `tools/build-photos`: resize into `photos/<album>/{sm,md,lg}/` and write the album front matter
@@ -93,7 +104,7 @@ That is about 280MB in total, well inside the GitHub Pages limits (1GB site, 100
 
 ## Open questions
 
-1. **Projects:** which software projects (and anything else) should be listed? Is any of it work-confidential?
+1. **Projects:** list Ned (it's a family app), and what are plain-transit, new-vision-for-health, hb-vision-theatre, home-planner and productivity? How much can the Benevia page say?
 2. **About:** how personal? Keep the faith line from the home page, add a short bio, contact details?
 3. **Home text:** keep the current welcome and I Corinthians 13 lines, or rewrite for the broader site?
 4. **Social links:** keep Twitter/X? Add email or LinkedIn?

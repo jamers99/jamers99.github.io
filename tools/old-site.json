@@ -32,6 +32,7 @@
       "Europe",
       "More"
     ],
+    "background": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/d1eb5502-ca78-4e49-87ef-4f3b56c53fbf_rwc_0x22x4000x5988x4096.jpg?h=10ec839d5f57ac9707b2833ca9189523",
     "photos": [
       "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/add9c87b-61fb-4ab1-b568-e992482d8d58_rw_3840.jpg?h=355153f7fd4919db80f5e0cce88e1a41",
       "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/278ac978-949c-480b-9b8c-9dc81865c440_rw_3840.jpg?h=7553600ff8b612dac474ade507aee12f",
@@ -52,6 +53,7 @@
       "url": "/washington",
       "title": "Washington",
       "description": "I could work from anywhere, so why not work from somewhere cool for a bit?",
+      "background": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/71d886e3-39ca-474c-b455-93e7969b4dba_rwc_700x300x12300x5100x4096.jpg?h=25f473566d8ddaa4003f6e4a0e0b8739",
       "albums": [
         {
           "cover": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/58dc9730-0240-48db-be53-75e542ce898e_carw_4x3x5120.jpg?h=49ed50bc59a077b36630c3f70d1eb1f3",
@@ -89,6 +91,7 @@
       "url": "/asia",
       "title": "Asia",
       "description": "More photos coming soon...",
+      "background": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/323e41ee-eeb3-4711-af12-30dcb39e34fa_rwc_0x0x6000x4000x4096.jpg?h=dd5b3d7f68ff9840bd7b2c90a86d7107",
       "albums": [
         {
           "cover": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/be2bdec1-d933-415a-89c4-5a9c87222e01_carw_4x3x5120.jpg?h=647984e55424be02f570acd9b3c88f86",
@@ -111,6 +114,7 @@
       "url": "/europe",
       "title": "Europe",
       "description": "More photos coming... eventually",
+      "background": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/e9067090-2bdf-485f-a280-32a2c2e2934b_rwc_0x0x6000x2647x4096.jpg?h=52d9569a26988f30a414662bdfbb7742",
       "albums": [
         {
           "cover": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/914b1ef6-7882-4014-b7a0-ae7177f4553c_carw_4x3x5120.jpg?h=ae0c08ad8c84af5b623031ce8657c16d",
@@ -128,6 +132,7 @@
       "url": "/more",
       "title": null,
       "description": "",
+      "background": null,
       "albums": [
         {
           "cover": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/65e133a4-3977-4e82-9286-ef7ae5c3bc5c_rwc_0x682x1365x1023x1365.jpg?h=daa76e9002a36b96472d81ed4b662cd3",

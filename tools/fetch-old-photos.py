@@ -2,7 +2,8 @@
 """Download every photo listed in tools/old-site.json from Adobe's CDN.
 
 Files land in <dest>/<album>/NNN.jpg, in album order, plus <dest>/_home/ for the
-home page photos. Existing files are skipped, so it can be re-run safely.
+home page photos and <dest>/_backgrounds/ for the full-screen backgrounds
+(home, then each region in nav order). Existing files are skipped, so it can be re-run safely.
 Keep <dest> outside the repo: these are source images, not site assets.
 
 Usage: python3 tools/fetch-old-photos.py <dest> [album ...]
@@ -38,6 +39,8 @@ def main():
     site = json.load(open(os.path.join(HERE, "old-site.json")))
     jobs = [(a["url"].strip("/"), [p["src"] for p in a["photos"]]) for a in site["albums"]]
     jobs.append(("_home", site["home"]["photos"]))
+    bgs = [site["home"]["background"]] + [r["background"] for r in site["regions"] if r.get("background")]
+    jobs.append(("_backgrounds", bgs))
     for name, urls in jobs:
         if only and name not in only:
             continue

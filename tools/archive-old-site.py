@@ -15,6 +15,16 @@ BASE = "https://jamers99.com"
 HOSTS = {"jamers99.com", "www.jamers99.com"}
 REGIONS = ["/washington", "/asia", "/europe", "/more"]
 
+# Full-screen background photos. Adobe applies these as CSS backgrounds from
+# script, so they never appear in the page HTML. Captured from the rendered
+# pages in Dec 2026. /more has no background photo.
+BACKGROUNDS = {
+    "/home": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/d1eb5502-ca78-4e49-87ef-4f3b56c53fbf_rwc_0x22x4000x5988x4096.jpg?h=10ec839d5f57ac9707b2833ca9189523",
+    "/washington": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/71d886e3-39ca-474c-b455-93e7969b4dba_rwc_700x300x12300x5100x4096.jpg?h=25f473566d8ddaa4003f6e4a0e0b8739",
+    "/asia": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/323e41ee-eeb3-4711-af12-30dcb39e34fa_rwc_0x0x6000x4000x4096.jpg?h=dd5b3d7f68ff9840bd7b2c90a86d7107",
+    "/europe": "https://cdn.myportfolio.com/515ae0e3-2a52-41e2-8be7-986b131e4216/e9067090-2bdf-485f-a280-32a2c2e2934b_rwc_0x0x6000x2647x4096.jpg?h=52d9569a26988f30a414662bdfbb7742",
+}
+
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -138,7 +148,8 @@ def main(out):
             else:
                 cur["description"] = (cur.get("description", "") + " " + tok).strip()
         # Match album titles to URLs via the region's links.
-        regions.append({"url": path, "title": heading, "description": " ".join(desc), "albums": albums})
+        regions.append({"url": path, "title": heading, "description": " ".join(desc),
+                        "background": BACKGROUNDS.get(path), "albums": albums})
 
     title_to_url = {strip_title(p.title): path for path, p in pages.items()}
     for r in regions:
@@ -182,7 +193,7 @@ def main(out):
         "nav": ["/home"] + REGIONS,
         "social": sorted({h for h in home.links if urlparse(h).netloc not in HOSTS | {""}}),
         "footer": "© James Esh",
-        "home": {"text": home_text, "photos": home_photos},
+        "home": {"text": home_text, "background": BACKGROUNDS["/home"], "photos": home_photos},
         "regions": regions,
         "albums": albums,
         "all_urls": sorted(pages),

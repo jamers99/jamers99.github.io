@@ -57,7 +57,6 @@ def main():
         meta.setdefault("title", r["title"] or slug.title())
         meta.setdefault("description", r["description"] or "")
         meta["order"] = i
-        meta["hero"] = f"/photos/heroes/lg/{slug}.jpg"
         meta["albums"] = [a["url"].strip("/") for a in r["albums"] if a["url"] != "/about-me"]
         if not meta.get("palette_locked"):
             meta["palette"] = palettes[slug]

@@ -1,0 +1,11 @@
+{%- comment -%} A grid of album cards, each title in its album's accent. Params: slugs (album slugs, in order) {%- endcomment -%}
+<div class="cards">
+{%- for s in include.slugs %}
+  {%- assign a = site.albums | where: "slug", s | first %}
+  <a class="card" href="{{ a.url }}" style="--accent:{{ a.palette.accent }}">
+    <img src="{{ a.cover }}" srcset="{{ a.cover | replace: '/md/', '/sm/' }} 600w, {{ a.cover }} 1200w" sizes="(max-width: 700px) 50vw, 33vw" alt="" loading="lazy">
+    <b>{{ a.title }}</b>
+    <small>{{ a.year }} · {{ a.photos.size }} photo{% if a.photos.size != 1 %}s{% endif %}</small>
+  </a>
+{%- endfor %}
+</div>

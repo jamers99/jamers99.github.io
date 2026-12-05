@@ -2,7 +2,6 @@
 title: More
 description: ''
 order: 4
-hero: /photos/heroes/lg/more.jpg
 albums:
 - elk
 - el-salvador

@@ -7,6 +7,7 @@ description: A quiet Bible reader for Omarchy that follows your theme.
 tile: /assets/projects/lectio.jpg
 tile_pos: 50% 0%
 screenshot: /assets/projects/lectio.jpg
+image: /assets/projects/lectio.jpg
 palette: {ground: "#1b1f22", accent: "#a9c6db", soft: "#afb9c0"}
 links:
   - {label: Source on GitHub, url: "https://github.com/jamers99/lectio"}

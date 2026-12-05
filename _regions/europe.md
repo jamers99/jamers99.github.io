@@ -2,7 +2,6 @@
 title: Europe
 description: More photos coming... eventually
 order: 3
-hero: /photos/heroes/lg/europe.jpg
 albums:
 - switzerland
 - france

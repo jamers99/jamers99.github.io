@@ -5,6 +5,7 @@ section: about
 description: A photographer by hobby and a software developer by trade.
 image: /photos/about-me/md/001.jpg
 palette: {ground: "#1e251f", accent: "#d9b3c6", soft: "#b8bdb9"}
+photo: {src: 001.jpg, w: 1920, h: 1920, alt: James, caption: 'Photo by <a href="https://www.instagram.com/doniyorniazov">Doniyor</a>'}
 ---
 
 Hey, I'm James.

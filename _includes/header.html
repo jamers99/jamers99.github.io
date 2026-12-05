@@ -1,4 +1,4 @@
-{%- assign sec = page.section | default: page.slug | default: "home" -%}
+{%- assign sec = page.section | default: "home" -%}
 <header class="hdr{% if include.over %} over{% endif %}">
   <nav aria-label="Main">
     <a href="/"{% if sec == "home" %} aria-current="page"{% endif %}>Home</a>

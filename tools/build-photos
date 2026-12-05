@@ -161,8 +161,6 @@ def build_album(album, folder, meta_defaults=None, captions=None, cover_path=Non
     files = [f for f in files if f != cover]
     if cover:
         cover_path = os.path.join(folder, cover)
-    elif not cover_path and os.path.exists(os.path.join(ROOT, "photos", album, "md", "cover.jpg")):
-        cover_path = os.path.join(ROOT, "photos", album, "md", "cover.jpg")  # keep the cover from an earlier run
     if not files:
         sys.exit(f"No photos in {folder}")
 
@@ -186,10 +184,14 @@ def build_album(album, folder, meta_defaults=None, captions=None, cover_path=Non
         if not quiet:
             print(f"  {album}/{name} {w}x{h}")
 
+    kept_cover = os.path.join(out_dir, "md", "cover.jpg")
     if cover_path:
         im, icc = load(cover_path)
         lead = im
         save_sizes(im, icc, out_dir, "cover.jpg", {"sm": 600, "md": 1200})
+    elif os.path.exists(kept_cover):  # keep the cover from an earlier run as it is
+        lead, _ = load(kept_cover)
+        cover_path = kept_cover
 
     for k, v in (meta_defaults or {}).items():
         meta.setdefault(k, v)

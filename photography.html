@@ -12,14 +12,9 @@ description: Photos from Washington, Central Asia, Europe and a few other places
   </div>
   {%- assign regions = site.regions | sort: "order" %}
   {%- for r in regions %}
-  <section class="wrap region" style="--ra:{{ r.palette.accent }}">
+  <section class="wrap region" style="--accent:{{ r.palette.accent }}">
     <div class="sh"><h2><a href="{{ r.url }}">{{ r.title }}</a></h2>{% if r.description != "" %}<span>{{ r.description }}</span>{% endif %}</div>
-    <div class="cards">
-    {%- for s in r.albums %}
-      {%- assign a = site.albums | where: "slug", s | first %}
-      {% include card.html a=a %}
-    {%- endfor %}
-    </div>
+    {% include cards.html slugs=r.albums %}
   </section>
   {%- endfor %}
 </main>

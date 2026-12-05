@@ -45,10 +45,10 @@ The current site, finished properly, with colours taken from the photos:
 
 - **Kept from the old site:** charcoal background (#1f1f1f), full-screen dusk hero with "Welcome", large serif titles (Instrument Serif, with Inter for text), the rounded `jamers99` wordmark centred in the header, edge-to-edge photo mosaics, the footer note.
 - **Colours from photos:** each region, album and project page samples a palette from its lead photo or screenshot (a dark ground, a readable accent, a soft text colour) and sets three CSS variables. No colour codes are shown on the page. Any page can override its palette in front matter.
-- **Home:** hero, then "By trade" / "By hobby", then three featured projects, a row of smaller GitHub projects, then the four regions, each tinted by its photo.
+- **Home:** hero, then "By trade" / "By hobby", then Projects and Photography as matching rows of tall tiles, each tinted by its image. Projects is a carousel when there are more than four.
 - **Projects:** a project page template with a screenshot, a one-line description, links, a fact strip (started, built with, size, license) and James's write-up.
   - Featured: **Biblia Chronos** (bibliachronos.org), **Benevia** (day job), **jamers99.com** (this site: leaving Adobe after moving to Linux).
-  - Smaller: Lectio, the Omarchy GIF picker, Ned, Hill Chart. Others to be confirmed.
+  - Also listed: Lectio and Ned. The GIF picker and Hill Chart are left off.
 - **URLs:** every old URL is kept. The nav becomes Home · Photography · Projects · About, and `/home` redirects to `/`.
 
 ```

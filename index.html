@@ -19,7 +19,7 @@ redirect_from: /home
   <section class="blk">
     <div class="sh">
       <h2>Projects</h2>
-      <div class="sh-r"><a href="/projects/">All projects →</a><button class="cb" type="button" data-d="-1" aria-label="Previous projects">‹</button><button class="cb" type="button" data-d="1" aria-label="More projects">›</button></div>
+      <div class="sh-r"><a href="/projects/">All projects →</a>{% include car-buttons.html label="projects" %}</div>
     </div>
     <div class="car">
     {%- assign projects = site.projects | sort: "order" %}
@@ -30,8 +30,11 @@ redirect_from: /home
   </section>
 
   <section class="blk">
-    <div class="sh"><h2>Photography</h2><a href="/photography">{{ site.albums.size }} albums →</a></div>
-    <div class="tiles">
+    <div class="sh">
+      <h2>Photography</h2>
+      <div class="sh-r"><a href="/photography">{{ site.albums.size }} albums →</a>{% include car-buttons.html label="places" %}</div>
+    </div>
+    <div class="car">
     {%- assign regions = site.regions | sort: "order" %}
     {%- for r in regions %}
       {%- capture line %}{{ r.albums.size }} album{% if r.albums.size != 1 %}s{% endif %}{% endcapture %}

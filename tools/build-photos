@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Resize photos for the site and sample a colour palette from them.
+
+  tools/build-photos <album> <folder>     Build an album from a folder of photos
+  tools/build-photos --palette <image>    Print the palette for one image
+
+For an album, every JPEG/PNG in <folder> (sorted by name) becomes
+photos/<album>/{sm,md,lg}/NNN.jpg, with long edges of 600, 1200 and 2000px
+(never larger than the source). A file named cover.jpg in the folder becomes
+the album's cover instead of a photo. Then _albums/<album>.md is written or
+updated: the photo list, sizes and palette change; the title, captions and
+anything else you added are kept. Set `palette_locked: true` in the front
+matter to keep a hand-picked palette.
+
+Needs Pillow and PyYAML (pip install pillow pyyaml).
+"""
+import colorsys, io, os, re, sys
+
+import yaml
+from PIL import Image, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SIZES = {"sm": 600, "md": 1200, "lg": 2000}
+QUALITY = 82
+EXTS = (".jpg", ".jpeg", ".png")
+
+
+# ---------- resizing ----------
+
+def load(path):
+    im = Image.open(path)
+    im = ImageOps.exif_transpose(im)
+    icc = im.info.get("icc_profile")
+    return im.convert("RGB"), icc
+
+
+def save_sizes(im, icc, out_dir, name, sizes=SIZES):
+    """Write each size of `im` to out_dir/<size>/<name>. Returns the lg size."""
+    w, h = im.size
+    dims = None
+    for key, edge in sizes.items():
+        scale = min(1.0, edge / max(w, h))
+        size = (max(1, round(w * scale)), max(1, round(h * scale)))
+        out = im if size == im.size else im.resize(size, Image.LANCZOS)
+        os.makedirs(os.path.join(out_dir, key), exist_ok=True)
+        # No EXIF is written, so camera and location data never reach the site.
+        out.save(os.path.join(out_dir, key, name), "JPEG", quality=QUALITY,
+                 optimize=True, progressive=True, icc_profile=icc)
+        dims = size
+    return dims
+
+
+# ---------- palette ----------
+
+def _lin(v):
+    v /= 255
+    return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+
+
+def luminance(c):
+    r, g, b = map(_lin, c)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(a, b):
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def hexc(c):
+    return "#%02x%02x%02x" % tuple(int(v) for v in c)
+
+
+def mix(a, b, t):
+    return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+def palette(im):
+    """A dark ground, a light accent and a soft text colour, sampled from the image.
+
+    Median cut finds the image's main colours. The ground is the most common dark
+    one, darkened if needed so white text reads on it. The accent takes the hue
+    of the most colourful of the rest, lightened until it reads clearly on the
+    ground. The soft text colour is a near-grey with the accent's hue.
+    """
+    small = im.copy()
+    small.thumbnail((200, 200))
+    q = small.quantize(10, method=Image.Quantize.MEDIANCUT, kmeans=2)
+    pal = q.getpalette()
+    cols = [(n, tuple(pal[i * 3:i * 3 + 3])) for n, i in sorted(q.getcolors(), reverse=True)]
+
+    darks = [c for n, c in cols if luminance(c) < 0.06]
+    ground = darks[0] if darks else min((c for n, c in cols), key=luminance)
+    while luminance(ground) > 0.018:
+        ground = mix(ground, (0, 0, 0), 0.15)
+
+    def hls(c):
+        return colorsys.rgb_to_hls(*[x / 255 for x in c])
+
+    def score(c):
+        h, l, s = hls(c)
+        return s * (0.4 + l) * (1 if 0.15 < l < 0.9 else 0.3)
+
+    rest = [c for n, c in cols if c != ground and luminance(c) > 0.01]
+    h, l, s = hls(max(rest, key=score)) if rest else (0, 0.85, 0)
+    # Keep the hue, give it some colour, then lighten it until it reads clearly.
+    s = min(0.65, max(s, 0.4)) if s > 0.08 else s
+    accent = ground
+    while contrast(accent, ground) < 6.5 and l < 0.97:
+        l = max(l, 0.66) + 0.02
+        accent = tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, l, s))
+
+    soft = tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, 0.72, min(s, 0.12)))
+    while contrast(soft, ground) < 6:
+        soft = mix(soft, (255, 255, 255), 0.1)
+    return {"ground": hexc(ground), "accent": hexc(accent), "soft": hexc(soft)}
+
+
+# ---------- front matter ----------
+
+def read_doc(path):
+    if not os.path.exists(path):
+        return {}, ""
+    text = open(path, encoding="utf-8").read()
+    m = re.match(r"^---\n(.*?)\n---\n?(.*)$", text, re.S)
+    if not m:
+        return {}, text
+    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+
+
+class _Dumper(yaml.SafeDumper):
+    pass
+
+
+def _flow_photo(dumper, data):
+    return dumper.represent_mapping("tag:yaml.org,2002:map", data, flow_style=True)
+
+
+class Photo(dict):
+    pass
+
+
+_Dumper.add_representer(Photo, _flow_photo)
+
+
+def write_doc(path, meta, body=""):
+    photos = meta.get("photos")
+    if photos:
+        meta = dict(meta, photos=[Photo(p) for p in photos])
+    text = yaml.dump(meta, Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=200)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("---\n" + text + "---\n" + body)
+
+
+# ---------- album ----------
+
+def build_album(album, folder, meta_defaults=None, captions=None, cover_path=None, quiet=False):
+    files = sorted(f for f in os.listdir(folder) if f.lower().endswith(EXTS))
+    cover = next((f for f in files if os.path.splitext(f)[0].lower() == "cover"), None)
+    files = [f for f in files if f != cover]
+    if cover:
+        cover_path = os.path.join(folder, cover)
+    elif not cover_path and os.path.exists(os.path.join(ROOT, "photos", album, "md", "cover.jpg")):
+        cover_path = os.path.join(ROOT, "photos", album, "md", "cover.jpg")  # keep the cover from an earlier run
+    if not files:
+        sys.exit(f"No photos in {folder}")
+
+    out_dir = os.path.join(ROOT, "photos", album)
+    doc_path = os.path.join(ROOT, "_albums", album + ".md")
+    meta, body = read_doc(doc_path)
+    old = {p["src"]: p for p in meta.get("photos", [])}
+
+    photos, lead = [], None
+    for i, f in enumerate(files, 1):
+        name = f"{i:03d}.jpg"
+        im, icc = load(os.path.join(folder, f))
+        w, h = save_sizes(im, icc, out_dir, name)
+        p = {"src": name, "w": w, "h": h}
+        cap = (captions or {}).get(i) or old.get(p["src"], {}).get("caption")
+        if cap:
+            p["caption"] = cap
+        photos.append(p)
+        if lead is None:
+            lead = im
+        if not quiet:
+            print(f"  {album}/{name} {w}x{h}")
+
+    if cover_path:
+        im, icc = load(cover_path)
+        lead = im
+        save_sizes(im, icc, out_dir, "cover.jpg", {"sm": 600, "md": 1200})
+
+    for k, v in (meta_defaults or {}).items():
+        meta.setdefault(k, v)
+    meta.setdefault("title", album.replace("-", " ").title())
+    meta["cover"] = f"/photos/{album}/md/cover.jpg" if cover_path else f"/photos/{album}/md/001.jpg"
+    if not meta.get("palette_locked"):
+        meta["palette"] = palette(lead)
+    meta["photos"] = photos
+    write_doc(doc_path, meta, body)
+    print(f"{album}: {len(photos)} photos, palette {meta['palette']}")
+    return meta
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--palette":
+        im, _ = load(args[1])
+        print(yaml.dump({"palette": palette(im)}, sort_keys=False).strip())
+    elif len(args) == 2:
+        build_album(args[0], args[1])
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

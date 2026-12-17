@@ -1,6 +1,6 @@
 ---
 title: jamers99.com
-order: 3
+order: 5
 tag: This site
 line: Why I left Adobe, and how this site was built.
 short: Leaving Adobe to build my own site

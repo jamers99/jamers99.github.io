@@ -1,14 +1,14 @@
 ---
 title: Lectio
 order: 4
-line: A quiet Bible reader for Omarchy. It uses your Omarchy colours and font, and changes with your theme.
-short: A quiet Bible reader for Omarchy
-description: A quiet Bible reader for Omarchy that follows your theme.
-tile: /assets/projects/lectio.jpg
-tile_pos: 50% 0%
-screenshot: /assets/projects/lectio.jpg
-image: /assets/projects/lectio.jpg
-palette: {ground: "#1b1f22", accent: "#a9c6db", soft: "#afb9c0"}
+line: A clean Bible reader for Linux that follows your Omarchy theme.
+short: A clean Bible reader for Linux
+description: A clean Bible reader for Linux that follows your Omarchy theme.
+tile: /assets/projects/lectio-tile.jpg
+image: /assets/projects/lectio-share.jpg
+palette: {ground: "#1b1f22", accent: "#9cc9c2", soft: "#afb9c0"}
+# Lectio's own colours: its slate with a soft sage glow, and its open-book mark beside "Lectio" in Noto Serif.
+banner: {logo: /assets/projects/lectio-logo.svg, logo_width: 340, ground: "#2e363c", glow: "#80bcb44d"}
 links:
   - {label: Source on GitHub, url: "https://github.com/jamers99/lectio"}
 facts:
@@ -25,7 +25,8 @@ Write: what you wanted from a Bible reader on Linux.
 
 ## What it does
 
-- Reads in your Omarchy theme's colours and font, and changes when the theme does.
-- KJV and ASV work offline after the first download. ESV and NLT come from their publishers' APIs.
-- Search finds modern wording in ESV and NLT, and searches the offline text for KJV and ASV.
-- Keyboard-first: press `?` to see the keys.
+- Takes on your Omarchy theme's colours and font. Runs on any Linux.
+- KJV, ASV, ESV and NLT, with KJV and ASV offline.
+- Type `jn 3:16` to jump there, or words to search.
+- Follow footnotes and cross-references, and copy verses with the reference.
+- Keyboard-first, with Vim keys.

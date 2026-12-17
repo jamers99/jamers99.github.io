@@ -5,7 +5,14 @@ tag: Work
 line: "My day job. Write: one sentence on what Benevia is and what you do there."
 short: My day job
 description: My day job as a software developer at Benevia.
-palette: {ground: "#1d2124", accent: "#9fc2d6", soft: "#b0b9bf"}
+# Benevia's own brand (benevia.software, DESIGN.md): Ink ground, Kiln Orange accent, Tide Teal text.
+palette: {ground: "#071319", accent: "#cc6934", soft: "#91b0b3"}
+banner: {logo: /assets/projects/benevia-logo.svg, ground: "#14384b", glow: "#276c91", glow2: "#cc6934"}
+font: Signika
+tile: /assets/projects/benevia-tile.jpg
+image: /assets/projects/benevia-share.jpg
+links:
+  - {label: Visit benevia.software, url: "https://benevia.software"}
 ---
 
 ## What Benevia is
@@ -20,7 +27,7 @@ Write: your role, the team, and the kind of problems you work on.
 
 ## Things I've worked on
 
-Write: two or three highlights you're allowed to talk about, with a screenshot if you can share one. Add it as `screenshot:` and `tile:` in this file's front matter.
+Write: two or three highlights you're allowed to talk about, with a screenshot if you can share one.
 {: .todo}
 
 ## Outside work

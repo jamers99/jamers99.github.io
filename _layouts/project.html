@@ -2,8 +2,14 @@
 layout: default
 ---
 {% include header.html %}
-<main class="proj">
-  {%- if page.screenshot %}
+{%- if page.font %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ page.font | replace: ' ', '+' }}:wght@400;600;700&display=swap">
+{%- endif %}
+<main class="proj{% if page.banner %} has-banner{% endif %}{% if page.font %} branded{% endif %}"{% if page.font %} style="--brand-font:'{{ page.font }}'"{% endif %}>
+  {%- if page.banner %}
+  {%- assign b = page.banner %}
+  <div class="banner" style="--b-ground:{{ b.ground }};--b-glow:{{ b.glow }};--b-glow2:{{ b.glow2 }}{% if b.art %};--b-art:url({{ b.art }}) center / cover no-repeat{% endif %}"><img src="{{ b.logo }}" alt="{{ page.title }} logo"></div>
+  {%- elsif page.screenshot %}
   <figure class="shot" data-full="{{ page.screenshot }}"><img src="{{ page.screenshot }}" alt="{{ page.title }}"></figure>
   {%- endif %}
   <div class="proj-body">

@@ -159,6 +159,30 @@ body.lb-open { overflow: hidden; }
 .facts dt { color: var(--soft); }
 .facts dd { margin: 0; color: #fff; }
 @media (max-width: 720px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* A project can carry its own brand. `banner:` puts its logo on its own colours in place of the
+   screenshot: a ground, a glow top-left and a second glow bottom-right (give them an alpha to soften
+   them), and either `art:` (an image that fills the banner) or a faint dot grid. `font:` sets the
+   page's type and gives the button the brand's shape. */
+.proj .banner {
+  margin: 0 var(--pad); display: grid; place-items: center; height: clamp(190px, 30vw, 460px); border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--b-glow, #0000) 60%, #0000), #0000 60%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--b-glow2, #0000) 30%, #0000), #0000 50%),
+    var(--b-art, radial-gradient(circle, #ffffff14 1.3px, #0000 1.7px) 0 0 / 26px 26px),
+    var(--b-ground, var(--ground));
+}
+.proj .banner img { width: clamp(190px, 38%, 480px); height: auto; }
+/* Under a banner the logo already names the project, so the title steps back: white, not the accent. */
+.has-banner h1 { font-size: clamp(34px, 4.6vw, 48px); color: #fff; }
+.has-banner .dek { font-size: 19px; color: var(--soft); margin: 6px 0 22px; }
+.branded, .branded h1, .branded h2, .branded h3 { font-family: var(--brand-font), system-ui, sans-serif; }
+.branded h1 { font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+/* The button in the brand's own shape: a darker accent with white text, gently rounded. */
+.branded .btns a { border-radius: 8px; padding: 10px 22px; font-weight: 600; letter-spacing: .01em; }
+.branded .btns a:first-child { background: color-mix(in srgb, var(--accent) 82%, #000); border-color: transparent; color: #fff; }
+.branded h2, .branded h3 { font-weight: 600; line-height: 1.15; letter-spacing: -.005em; }
+.branded .prose h2 { font-size: 28px; }
+.branded .prose h3 { font-size: 22px; }
 
 /* Long text */
 .prose { color: #d6d6d6; }

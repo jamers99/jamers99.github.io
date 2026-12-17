@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+  <!-- Biblia Chronos's icon drawn out as a timeline: a gold time axis, events above it, lives below.
+       The logo sits centred above the axis, so events keep clear of the middle (x 360-840). -->
+  <line x1="20" x2="1180" y1="272" y2="272" stroke="#c9a46a" stroke-width="2" stroke-opacity=".8" stroke-linecap="round"/>
+  <g stroke="#c9a46a" stroke-opacity=".35">
+    <line x1="120" x2="120" y1="266" y2="278"/><line x1="320" x2="320" y1="266" y2="278"/><line x1="520" x2="520" y1="266" y2="278"/>
+    <line x1="680" x2="680" y1="266" y2="278"/><line x1="880" x2="880" y1="266" y2="278"/><line x1="1080" x2="1080" y1="266" y2="278"/>
+  </g>
+  <g stroke="#ede6da" stroke-opacity=".25" stroke-width="1.2">
+    <line x1="170" x2="170" y1="220" y2="272"/><line x1="285" x2="285" y1="200" y2="272"/>
+    <line x1="935" x2="935" y1="206" y2="272"/><line x1="1055" x2="1055" y1="228" y2="272"/>
+  </g>
+  <g fill="#d0693f"><circle cx="170" cy="216" r="4"/><circle cx="285" cy="196" r="4"/><circle cx="935" cy="202" r="4"/><circle cx="1055" cy="224" r="4"/></g>
+  <g fill="#4f8fc4" fill-opacity=".75">
+    <rect x="90" y="296" width="150" height="7" rx="3.5"/><rect x="270" y="313" width="110" height="7" rx="3.5"/>
+    <rect x="420" y="296" width="190" height="7" rx="3.5"/><rect x="470" y="330" width="90" height="7" rx="3.5"/>
+    <rect x="650" y="313" width="140" height="7" rx="3.5"/><rect x="830" y="296" width="120" height="7" rx="3.5"/>
+    <rect x="900" y="330" width="170" height="7" rx="3.5"/><rect x="1010" y="313" width="130" height="7" rx="3.5"/>
+  </g>
+</svg>

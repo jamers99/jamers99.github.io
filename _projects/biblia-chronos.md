@@ -5,11 +5,11 @@ tag: Featured
 line: "Explore the story of Scripture: an interactive timeline, a story map, and a page for every person, place and event."
 short: The story of Scripture on a timeline and a map
 description: An interactive timeline and story map of the Bible, with a page for every person, place and event.
-tile: /assets/projects/biblia-chronos-timeline.jpg
-tile_pos: 42% 50%
-screenshot: /assets/projects/biblia-chronos-timeline.jpg
-image: /assets/projects/biblia-chronos-timeline.jpg
+tile: /assets/projects/biblia-chronos-tile.jpg
+image: /assets/projects/biblia-chronos-share.jpg
 palette: {ground: "#1a1915", accent: "#d2b48c", soft: "#b9b0a3"}
+# The app's own colours: dark paper, a soft gold glow, a rust glow, and its icon drawn out as a timeline.
+banner: {logo: /assets/projects/biblia-chronos-logo.svg, art: /assets/projects/biblia-chronos-banner.svg, ground: "#1d1b18", glow: "#c9a46a4d", glow2: "#8f3a22d4"}
 links:
   - {label: Visit bibliachronos.org, url: "https://bibliachronos.org"}
   - {label: Source on GitHub, url: "https://github.com/jamers99/biblia-chronos"}
@@ -32,7 +32,9 @@ Write: what got you started, and what was missing from the Bible tools you'd use
 - Connections: pick any two people, places or events and see the shortest chain between them.
 - "How we know": every fact shows the verse behind it.
 
-![Biblia Chronos story map of the places of Scripture](/assets/projects/biblia-chronos-map.jpg)
+![The Biblia Chronos timeline, from the patriarchs to the early church, with the kingdoms of Israel and Judah](/assets/projects/biblia-chronos-timeline.jpg)
+
+![The Biblia Chronos story map of the places of Scripture](/assets/projects/biblia-chronos-map.jpg)
 
 ## How it's built
 

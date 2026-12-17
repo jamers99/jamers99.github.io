@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Check that every URL from the old site still works.
+"""Check that every URL the site has always had still works.
 
   python3 tools/check-urls.py _site                    after `bundle exec jekyll build`
-  python3 tools/check-urls.py https://jamers99.github.io
+  python3 tools/check-urls.py https://jamers99.com
 
 With a folder, looks for the file GitHub Pages would serve for each URL. With a
 web address, requests each URL and expects it to load (redirects are fine).
 Exits non-zero if any URL is missing.
 """
-import json, os, sys, urllib.request
+import os, sys, urllib.request
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+# Every URL the site had before it moved to GitHub Pages. Links to these exist out
+# in the world, so each must keep working.
+URLS = [
+    "/", "/home", "/about-me",
+    "/washington", "/asia", "/europe", "/more",
+    "/rainier-sunset", "/baker-sunset", "/colchuck", "/lake-diablo", "/monte-cristo", "/elk-sighting",
+    "/alauddin", "/kayrakkum", "/iskanderkul", "/switzerland", "/france", "/elk", "/el-salvador", "/van",
+]
 
 
 def served_file(root, path):
@@ -36,9 +43,8 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     target = sys.argv[1]
-    urls = json.load(open(os.path.join(HERE, "old-site.json")))["all_urls"]
     bad = 0
-    for path in urls:
+    for path in URLS:
         if target.startswith("http"):
             status = fetch(target, path)
             ok = status == 200
@@ -47,7 +53,7 @@ def main():
             ok = status is not None
         bad += not ok
         print(f"{'ok ' if ok else 'BAD'} {path} {status or ''}")
-    print(f"{len(urls) - bad}/{len(urls)} old URLs work")
+    print(f"{len(URLS) - bad}/{len(URLS)} URLs work")
     sys.exit(1 if bad else 0)
 
 

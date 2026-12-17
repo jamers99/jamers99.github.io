@@ -41,4 +41,4 @@ plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
 
-exclude: [README.md, PLAN.md, Gemfile, Gemfile.lock, tools, vendor, .bundle]
+exclude: [README.md, Gemfile, Gemfile.lock, tools, vendor, .bundle]

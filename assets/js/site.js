@@ -1,8 +1,8 @@
 // jamers99.com: the photo viewer, the carousels, the photo guard and the dimming header photo. The site works without it.
 
 // ---------- photo guard ----------
-// No right-click menu or dragging on images, as on the old Adobe site. It only deters
-// casual saving: the files are still public. The logo is left alone.
+// No right-click menu or dragging on images. It only deters casual saving: the files
+// are still public. The logo is left alone.
 for (const type of ["contextmenu", "dragstart"]) {
   document.addEventListener(type, (e) => {
     if (e.target instanceof HTMLImageElement && !e.target.closest(".logo")) e.preventDefault();

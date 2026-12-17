@@ -1,16 +1,16 @@
 {%- comment -%} A full-screen photo with the header over it. It stays put behind the whole page and dims as you scroll (site.js).
      Params: name (photos/heroes/<name>.jpg), title, line, short, alt, more (HTML set smaller under the line, which then
-     reads as a lead in the serif), peek (leave room at the bottom of the screen for the top of what comes next) {%- endcomment -%}
-{%- comment -%} _data/heroes.yml has each size's real width; a portrait hero is narrower than its size name. {%- endcomment -%}
+     reads as a lead in the serif), peek (leave room at the bottom of the screen for the top of what comes next).
+     The srcset widths come from _data/heroes.yml. {%- endcomment -%}
 {%- assign w = site.data.heroes[include.name] -%}
 <div class="hero{% if include.short %} short{% endif %}{% if include.peek %} peek{% endif %}">
   <img src="/photos/heroes/md/{{ include.name }}.jpg"
-       srcset="/photos/heroes/sm/{{ include.name }}.jpg {{ w[0] | default: 600 }}w, /photos/heroes/md/{{ include.name }}.jpg {{ w[1] | default: 1200 }}w, /photos/heroes/lg/{{ include.name }}.jpg {{ w[2] | default: 2000 }}w"
+       srcset="/photos/heroes/sm/{{ include.name }}.jpg {{ w[0] }}w, /photos/heroes/md/{{ include.name }}.jpg {{ w[1] }}w, /photos/heroes/lg/{{ include.name }}.jpg {{ w[2] }}w"
        sizes="100vw" alt="{{ include.alt }}" fetchpriority="high">
   {% include header.html over=true %}
   <div class="hero-c">
     <h1>{{ include.title }}</h1>
     {% if include.line %}<p{% if include.more %} class="lead"{% endif %}>{{ include.line }}</p>{% endif %}
-    {% if include.more %}<div class="more">{{ include.more }}</div>{% endif %}
+    {% if include.more %}<div class="hero-more">{{ include.more }}</div>{% endif %}
   </div>
 </div>

@@ -1,6 +1,5 @@
 ---
 title: More
-description: ''
 order: 4
 albums:
 - elk

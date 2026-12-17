@@ -14,7 +14,7 @@ description: Things I've built, at work and in my own time.
   <div class="wrap tiles">
   {%- assign projects = site.projects | sort: "order" %}
   {%- for p in projects %}
-    {% include tile.html url=p.url title=p.title line=p.short img=p.tile pos=p.tile_pos pal=p.palette %}
+    {% include tile.html url=p.url title=p.title line=p.short img=p.tile pal=p.palette %}
   {%- endfor %}
   </div>
 </main>

@@ -1,7 +1,6 @@
 ---
 title: Lectio
 order: 4
-line: A clean Bible reader for Linux that follows your Omarchy theme.
 short: A clean Bible reader for Linux
 description: A clean Bible reader for Linux that follows your Omarchy theme.
 tile: /assets/projects/lectio-tile.jpg

@@ -1,7 +1,6 @@
 ---
 title: Ned
 order: 3
-line: A calm, offline-first baby app focused on sleep and simplicity.
 short: A calm, offline-first baby tracker
 description: A calm, offline-first baby app focused on sleep and simplicity.
 palette: {ground: "#1a1f1c", accent: "#b9d3bd", soft: "#b2bdb5"}

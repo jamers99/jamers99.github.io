@@ -27,7 +27,7 @@ layout: default
   </div>
   {%- assign others = region.albums | where_exp: "s", "s != page.slug" %}
   {%- if others.size > 0 %}
-  <section class="wrap more">
+  <section class="wrap others">
     <h2>More from {{ region.title }}</h2>
     {% include cards.html slugs=others %}
   </section>

@@ -9,7 +9,10 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,100,0;1,9..144,300..900,100,0&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..500,100,0;1,9..144,400,100,0&family=Inter:wght@400;500;600&display=swap">
+{%- if page.font %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ page.font | replace: ' ', '+' }}:wght@400;600&display=swap">
+{%- endif %}
 <link rel="stylesheet" href="/assets/css/site.css">
 <style>:root{--ground:{{ pal.ground }};--accent:{{ pal.accent }};--soft:{{ pal.soft }}}</style>
 <script src="/assets/js/site.js" defer></script>

@@ -29,13 +29,18 @@ for (const type of ["contextmenu", "dragstart"]) {
     i = (n + figs.length) % figs.length;
     const f = figs[i];
     if (!lb.hidden) history.replaceState(history.state, "", "#" + idOf(f));
-    img.src = f.dataset.full;
+    load(img, f);
     img.alt = f.querySelector("img")?.alt || "";
     cap.textContent = f.dataset.caption || "";
     num.textContent = figs.length > 1 ? `${i + 1} / ${figs.length}` : "";
     // Warm the next photo so arrowing through feels instant.
-    const next = figs[(i + 1) % figs.length];
-    if (next) new Image().src = next.dataset.full;
+    load(new Image(), figs[(i + 1) % figs.length]);
+  }
+  // The figure's own sizes, so a phone gets the 1200px copy rather than the 2000px one.
+  function load(target, f) {
+    target.sizes = "100vw";
+    target.srcset = f.querySelector("img")?.srcset || "";
+    target.src = f.dataset.full;
   }
   // how: "click" adds a history entry for the photo; "link" (the page was opened on a
   // photo's URL) first turns the current entry into the plain page, so Back lands on the
@@ -58,6 +63,7 @@ for (const type of ["contextmenu", "dragstart"]) {
     if (inHistory && !fromBack) history.back();
     inHistory = false;
     lb.hidden = true;
+    img.removeAttribute("srcset");
     img.removeAttribute("src");
     document.body.classList.remove("lb-open");
     opener?.querySelector("img")?.focus?.();
@@ -108,10 +114,10 @@ for (const type of ["contextmenu", "dragstart"]) {
 document.querySelectorAll(".car").forEach((car) => {
   const btns = car.closest("section")?.querySelectorAll(".cb") || [];
   const update = () => {
-    const max = car.scrollWidth - car.clientWidth;
+    const max = car.scrollWidth - car.clientWidth, x = car.scrollLeft;
     btns.forEach((b) => {
       b.hidden = max < 4;
-      b.disabled = b.dataset.d < 0 ? car.scrollLeft < 4 : car.scrollLeft > max - 4;
+      b.disabled = b.dataset.d < 0 ? x < 4 : x > max - 4;
     });
   };
   btns.forEach((b) => b.addEventListener("click", () => car.scrollBy({ left: b.dataset.d * car.clientWidth * 0.75 })));
@@ -126,10 +132,11 @@ document.querySelectorAll(".car").forEach((car) => {
   const hero = document.querySelector(".hero");
   if (!hero) return;
   const reach = hero.classList.contains("short") ? 0.45 : 0.75;
-  let queued = false;
+  let queued = false, last;
   const dim = () => {
     queued = false;
-    document.body.style.setProperty("--dim", Math.min(0.86, scrollY / (innerHeight * reach)).toFixed(3));
+    const v = Math.min(0.86, scrollY / (innerHeight * reach)).toFixed(3);
+    if (v !== last) hero.style.setProperty("--dim", (last = v));
   };
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(dim); } }, { passive: true });
   dim();

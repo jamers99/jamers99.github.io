@@ -15,15 +15,14 @@ links:
   - {label: Source on GitHub, url: "https://github.com/jamers99/biblia-chronos"}
 facts:
   Started: 2026
-  Built with: Astro, Svelte, TypeScript, D3
-  Size: About 4,900 pages
-  License: MIT code, CC BY-SA data
+  Built with: Astro, Svelte, TypeScript
+  Works on: Laptops, phones, any browser
+  Covers: 3,068 people, 1,299 places, 451 events
 ---
 
-## Why I built it
+As I was reading the Old Testament of the Bible chronologically, I noticed the many things happening and thought it would be nice to have a visual of it... it was early in the AI agent era, and I wanted to see what I could do with the latest tooling. As I did early research, I found a lovely dataset that was almost exactly what I needed, and allowed me to do even more: [Theographic Bible Metadata](https://github.com/robertrouse/theographic-bible-metadata)
 
-Write: what got you started, and what was missing from the Bible tools you'd used.
-{: .todo}
+Building a visualization from this data turned out quite a bit better than I thought initially possible, there's lots of fun little features throughout I found nice.
 
 ## What it does
 
@@ -38,12 +37,4 @@ Write: what got you started, and what was missing from the Bible tools you'd use
 
 ## How it's built
 
-A static site with no server and no runtime database, built from Theographic Bible metadata with hand-made corrections.
-
-Write: the hardest part to get right (dates? the timeline layout? the data?), and anything you'd tell another developer.
-{: .todo}
-
-## What's next
-
-Write: e.g. scholarly date alternatives side by side, which the README says is planned.
-{: .todo}
+A static site with no server and no runtime database, built from Theographic Bible metadata with a few hand-made additions overlayed on top. It's amazing what's possible just in the browser anymore.

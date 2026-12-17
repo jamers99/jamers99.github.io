@@ -16,7 +16,7 @@ facts:
   Started: 2026
   Built with: Astro, Svelte, TypeScript
   Works on: Laptops, phones, any browser
-  Covers: 3,068 people, 1,299 places, 451 events
+  Covers: 3,067 people, 1,296 places, 493 events
 ---
 
 As I was reading the Old Testament of the Bible chronologically, I noticed the many things happening and thought it would be nice to have a visual of it... it was early in the AI agent era, and I wanted to see what I could do with the latest tooling. As I did early research, I found a lovely dataset that was almost exactly what I needed, and allowed me to do even more: [Theographic Bible Metadata](https://github.com/robertrouse/theographic-bible-metadata)

@@ -46,7 +46,7 @@ The current site, finished properly, with colours taken from the photos:
 - **Kept from the old site:** charcoal background (#1f1f1f), full-screen dusk hero with "Welcome", large serif titles (Instrument Serif, with Inter for text), the rounded `jamers99` wordmark centred in the header, edge-to-edge photo mosaics, the footer note.
 - **Colours from photos:** each region, album and project page samples a palette from its lead photo or screenshot (a dark ground, a readable accent, a soft text colour) and sets three CSS variables. No colour codes are shown on the page. Any page can override its palette in front matter.
 - **Home:** hero, then "By trade" / "By hobby", then Projects and Photography as matching rows of tall tiles, each tinted by its image. Projects is a carousel when there are more than four.
-- **Projects:** a project page template with a screenshot, a one-line description, links, a fact strip (started, built with, size, license) and James's write-up.
+- **Projects:** a project page template with a header, a one-line description, links, a fact strip and James's write-up. The header is a banner (the project's logo on its own colours, with a tile and share image to match) or a screenshot. Every project has a banner; only Benevia uses the dot grid and a second glow (its own look), the rest one soft glow.
   - Featured: **Biblia Chronos** (bibliachronos.org), **Benevia** (day job), **jamers99.com** (this site: leaving Adobe after moving to Linux).
   - Also listed: Lectio and Ned. The GIF picker and Hill Chart are left off.
 - **URLs:** every old URL is kept. The nav becomes Home · Photography · Projects · About, and `/home` redirects to `/`.
@@ -80,8 +80,8 @@ The current site, finished properly, with colours taken from the photos:
 ### 2. Decide
 - [x] Visual direction (see "Design direction")
 - [x] Featured projects: Biblia Chronos, Benevia, jamers99.com
-- [ ] James writes the three project pages and About
-- [ ] Confirm which other GitHub repos to list
+- [x] James writes the project pages and About (Dec 2026)
+- [x] Other projects: Lectio and Ned are listed; the other repos stay off
 
 ### 3. Build (done Dec 2026)
 - [x] `tools/build-photos`: resize into `photos/<album>/{sm,md,lg}/`, sample the palette, write the album front matter
@@ -91,11 +91,12 @@ The current site, finished properly, with colours taken from the photos:
 - [x] 404 page, favicon, old-URL check (`tools/check-urls.py`: 21 of 21)
 - [x] Photos committed album by album (218MB)
 - [x] Merge the build branch into `main`
+- [x] Polish (Dec 2026): project banners and matching tiles, LinkedIn in the header, a quieter footer pinned to the bottom, region blurbs under their titles
 
 ### 4. Go live
 - [x] Make the repo public and turn on Pages for `main`
 - [ ] Review the site at jamers99.github.io
-- [ ] Replace the writing prompts (search for `{: .todo}`)
+- [x] Replace the writing prompts
 - [ ] Verify jamers99.com under GitHub account settings → Pages, which protects the domain from takeover
 - [ ] A day ahead, lower the DNS TTL at the registrar
 - [ ] Set the custom domain in repo settings (this adds a `CNAME` file; don't add it earlier, or jamers99.github.io redirects to the old site) and point DNS at GitHub Pages (4 A and 4 AAAA records for the apex, a `www` CNAME to jamers99.github.io)
@@ -108,10 +109,10 @@ The current site, finished properly, with colours taken from the photos:
 
 ## Open questions
 
-1. **Projects:** list Ned (it's a family app), and what are plain-transit, new-vision-for-health, hb-vision-theatre, home-planner and productivity? How much can the Benevia page say?
-2. **About:** how personal? Keep the faith line from the home page, add a short bio, contact details?
-3. **Home text:** keep the current welcome and I Corinthians 13 lines, or rewrite for the broader site?
-4. **Social links:** the header has Instagram, YouTube, GitHub and LinkedIn; Twitter/X is left off. Add it back? (No email on the site: decided Dec 2026.)
-5. **Albums:** any to drop, merge or reorder? Iskanderkul has only 2 photos and Monte Cristo has 5.
-6. **Logo:** keep the PNG name logo, or set the name in type?
-7. Where is the domain registered?
+1. **Home text:** keep the current welcome and I Corinthians 13 lines, or rewrite for the broader site? "By trade" still says "Software developer at Benevia", while About and the Benevia page say CTO.
+2. **Social links:** the header has Instagram, YouTube, GitHub and LinkedIn; Twitter/X is left off. Add it back? (No email on the site.)
+3. **Albums:** any to drop, merge or reorder? Iskanderkul has only 2 photos and Monte Cristo has 5.
+4. **Logo:** keep the PNG name logo, or set the name in type? It only exists as a 600px PNG, which caps how large it can show sharply (the jamers99.com banner holds it to 300px).
+5. Where is the domain registered?
+
+Settled (Dec 2026): Ned is listed and the other repos stay off; the Benevia page covers the company and the CTO role; About is a short personal bio (family, faith, home, work, photography) with no contact details beyond the header links; no email on the site.

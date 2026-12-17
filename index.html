@@ -18,19 +18,6 @@ redirect_from: /home
 
   <section class="blk">
     <div class="sh">
-      <h2>Projects</h2>
-      <div class="sh-r"><a href="/projects/">All projects →</a>{% include car-buttons.html label="projects" %}</div>
-    </div>
-    <div class="car">
-    {%- assign projects = site.projects | sort: "order" %}
-    {%- for p in projects %}
-      {% include tile.html url=p.url title=p.title line=p.short img=p.tile pos=p.tile_pos pal=p.palette tag=p.tag %}
-    {%- endfor %}
-    </div>
-  </section>
-
-  <section class="blk">
-    <div class="sh">
       <h2>Photography</h2>
       <div class="sh-r"><a href="/photography">{{ site.albums.size }} albums →</a>{% include car-buttons.html label="places" %}</div>
     </div>
@@ -40,6 +27,19 @@ redirect_from: /home
       {%- capture line %}{{ r.albums.size }} album{% if r.albums.size != 1 %}s{% endif %}{% endcapture %}
       {%- assign img = "/photos/heroes/tile/" | append: r.slug | append: ".jpg" %}
       {% include tile.html url=r.url title=r.title line=line img=img pal=r.palette %}
+    {%- endfor %}
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="sh">
+      <h2>Projects</h2>
+      <div class="sh-r"><a href="/projects/">All projects →</a>{% include car-buttons.html label="projects" %}</div>
+    </div>
+    <div class="car">
+    {%- assign projects = site.projects | sort: "order" %}
+    {%- for p in projects %}
+      {% include tile.html url=p.url title=p.title line=p.short img=p.tile pos=p.tile_pos pal=p.palette tag=p.tag %}
     {%- endfor %}
     </div>
   </section>

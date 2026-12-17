@@ -9,8 +9,7 @@ tile: /assets/projects/jamers99-tile.jpg
 image: /assets/projects/jamers99-share.jpg
 palette: {ground: "#1c1719", accent: "#d9b8c0", soft: "#bfb3b6"}
 # The site's own logo on its charcoal, with a soft glow of its pink accent.
-# The logo is a 600px PNG, so it's capped at 300px wide to stay sharp on high-resolution screens.
-banner: {logo: /assets/img/logo.png, logo_width: 300, ground: "#231c21", glow: "#d9b8c066"}
+banner: {logo: /assets/img/logo.svg, logo_width: 360, ground: "#231c21", glow: "#d9b8c066"}
 links:
   - {label: Source on GitHub, url: "https://github.com/jamers99/jamers99.github.io"}
 ---

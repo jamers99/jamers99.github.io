@@ -43,7 +43,8 @@ Mockups: https://claude.ai/artifact/1qctBcN3XPq3tpR2XYPKR5 (earlier rounds are i
 
 The current site, finished properly, with colours taken from the photos:
 
-- **Kept from the old site:** charcoal background (#1f1f1f), full-screen dusk hero with "Welcome", large serif titles (Instrument Serif, with Inter for text), the rounded `jamers99` wordmark centred in the header, edge-to-edge photo mosaics, the footer note.
+- **Kept from the old site:** charcoal background (#1f1f1f), full-screen dusk hero with "Welcome", the `jamers99` wordmark centred in the header, edge-to-edge photo mosaics, the footer note.
+- **Type and logo (Dec 2026):** headings in Fraunces with its soft, rounded ends (SOFT 100), body in Inter. The logo is redrawn in the same face as a vector (`assets/img/logo.svg`): Fraunces Black, packed tight like the old PNG, the 99 dropped and squeezed, with thin cut-out gaps where letters nest. The favicon is its j in pink.
 - **Colours from photos:** each region, album and project page samples a palette from its lead photo or screenshot (a dark ground, a readable accent, a soft text colour) and sets three CSS variables. No colour codes are shown on the page. Any page can override its palette in front matter.
 - **Home:** hero, then "By trade" / "By hobby", then Projects and Photography as matching rows of tall tiles, each tinted by its image. Projects is a carousel when there are more than four.
 - **Projects:** a project page template with a header, a one-line description, links, a fact strip and James's write-up. The header is a banner (the project's logo on its own colours, with a tile and share image to match) or a screenshot. Every project has a banner; only Benevia uses the dot grid and a second glow (its own look), the rest one soft glow.
@@ -112,7 +113,6 @@ The current site, finished properly, with colours taken from the photos:
 1. **Home text:** keep the current welcome and I Corinthians 13 lines, or rewrite for the broader site? "By trade" still says "Software developer at Benevia", while About and the Benevia page say CTO.
 2. **Social links:** the header has Instagram, YouTube, GitHub and LinkedIn; Twitter/X is left off. Add it back? (No email on the site.)
 3. **Albums:** any to drop, merge or reorder? Iskanderkul has only 2 photos and Monte Cristo has 5.
-4. **Logo:** keep the PNG name logo, or set the name in type? It only exists as a 600px PNG, which caps how large it can show sharply (the jamers99.com banner holds it to 300px).
-5. Where is the domain registered?
+4. Where is the domain registered?
 
-Settled (Dec 2026): Ned is listed and the other repos stay off; the Benevia page covers the company and the CTO role; About is a short personal bio (family, faith, home, work, photography) with no contact details beyond the header links; no email on the site.
+Settled (Dec 2026): Ned is listed and the other repos stay off; the Benevia page covers the company and the CTO role; About is a short personal bio (family, faith, home, work, photography) with no contact details beyond the header links; no email on the site; the logo is redrawn in Fraunces as a vector, replacing the PNG.

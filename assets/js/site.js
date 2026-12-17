@@ -11,12 +11,12 @@ for (const type of ["contextmenu", "dragstart"]) {
 
 // ---------- lightbox ----------
 // Any <figure data-full="..."> opens full size. Arrows, swipe and Esc move through
-// the figures on the same page.
+// the figures on the same page. Opening adds a history entry, so Back closes it.
 (() => {
   const lb = document.querySelector(".lb");
   if (!lb) return;
   const img = lb.querySelector("img"), cap = lb.querySelector(".lb-cap"), num = lb.querySelector(".lb-n");
-  let figs = [], i = 0, opener = null;
+  let figs = [], i = 0, opener = null, inHistory = false;
 
   function show(n) {
     i = (n + figs.length) % figs.length;
@@ -36,8 +36,14 @@ for (const type of ["contextmenu", "dragstart"]) {
     lb.hidden = false;
     document.body.classList.add("lb-open");
     lb.querySelector(".lb-x").focus();
+    history.pushState({ lb: true }, "");
+    inHistory = true;
   }
-  function close() {
+  function close(fromBack) {
+    if (lb.hidden) return;
+    // Closed some other way: drop the entry open() added, so Back then leaves the page as usual.
+    if (inHistory && !fromBack) history.back();
+    inHistory = false;
     lb.hidden = true;
     img.removeAttribute("src");
     document.body.classList.remove("lb-open");
@@ -65,6 +71,7 @@ for (const type of ["contextmenu", "dragstart"]) {
     else if (e.key === "ArrowRight") show(i + 1);
     else if (e.key === "Tab") { e.preventDefault(); lb.querySelector(".lb-x").focus(); }
   });
+  addEventListener("popstate", () => close(true));
   let x0 = null;
   lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener("touchend", (e) => {

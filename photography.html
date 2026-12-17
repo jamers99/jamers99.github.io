@@ -8,7 +8,6 @@ description: Photos from Washington, Central Asia, Europe and a few other places
 <main>
   <div class="title">
     <h1>Photography</h1>
-    <p class="sub">{{ site.albums.size }} albums from {{ site.regions.size }} places</p>
   </div>
   {%- assign regions = site.regions | sort: "order" %}
   {%- for r in regions %}

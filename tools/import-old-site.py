@@ -67,18 +67,13 @@ def main():
         path = os.path.join(bp.ROOT, "_regions", slug + ".md")
         meta, body = bp.read_doc(path)
         meta.setdefault("title", r["title"] or slug.title())
-        meta.setdefault("description", r["description"] or "")
+        if r["description"]:
+            meta.setdefault("description", r["description"])
         meta["order"] = i
         meta["albums"] = [a["url"].strip("/") for a in r["albums"] if a["url"] != "/about-me"]
         if not meta.get("palette_locked"):
             meta["palette"] = palettes[slug]
         bp.write_doc(path, meta, body)
-
-    # The About page photo (credit: Doniyor).
-    about = next(a for a in site["albums"] if a["url"] == "/about-me")
-    im, icc = bp.load(os.path.join(src, "about-me", "001.jpg"))
-    w, h = bp.save_sizes(im, icc, os.path.join(bp.ROOT, "photos", "about-me"), "001.jpg")
-    print(f"about photo {w}x{h}: {about['photos'][0]['caption']} palette {bp.palette(im)}")
 
 
 if __name__ == "__main__":

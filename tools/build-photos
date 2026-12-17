@@ -184,6 +184,14 @@ def build_album(album, folder, meta_defaults=None, captions=None, cover_path=Non
         if not quiet:
             print(f"  {album}/{name} {w}x{h}")
 
+    # An album rebuilt with fewer photos: remove the numbered files it no longer uses.
+    names = {p["src"] for p in photos}
+    for key in SIZES:
+        d = os.path.join(out_dir, key)
+        for f in os.listdir(d):
+            if re.fullmatch(r"\d{3}\.jpg", f) and f not in names:
+                os.remove(os.path.join(d, f))
+
     kept_cover = os.path.join(out_dir, "md", "cover.jpg")
     if cover_path:
         im, icc = load(cover_path)

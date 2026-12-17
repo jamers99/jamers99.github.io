@@ -1,5 +1,6 @@
 ---
 layout: default
+section: home
 redirect_from: /home
 ---
 {%- capture more %}
@@ -31,7 +32,7 @@ redirect_from: /home
     <div class="car">
     {%- assign projects = site.projects | sort: "order" %}
     {%- for p in projects %}
-      {% include tile.html url=p.url title=p.title line=p.short img=p.tile pos=p.tile_pos pal=p.palette %}
+      {% include tile.html url=p.url title=p.title line=p.short img=p.tile pal=p.palette %}
     {%- endfor %}
     </div>
   </section>

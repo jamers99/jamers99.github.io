@@ -1,4 +1,13 @@
-// jamers99.com: the photo viewer and the projects carousel. The site works without it.
+// jamers99.com: the photo viewer, the projects carousel and the photo guard. The site works without it.
+
+// ---------- photo guard ----------
+// No right-click menu or dragging on images, as on the old Adobe site. It only deters
+// casual saving: the files are still public. The logo is left alone.
+for (const type of ["contextmenu", "dragstart"]) {
+  document.addEventListener(type, (e) => {
+    if (e.target instanceof HTMLImageElement && !e.target.closest(".logo")) e.preventDefault();
+  });
+}
 
 // ---------- lightbox ----------
 // Any <figure data-full="..."> opens full size. Arrows, swipe and Esc move through

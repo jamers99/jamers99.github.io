@@ -11,6 +11,8 @@
 }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--text); font: 17px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; }
+/* At least a screen tall, so the footer sits at the bottom of short pages. */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 img { display: block; max-width: 100%; height: auto; }
 /* With the guard in site.js: no long-press save on iOS, no dragging or selecting photos. */
 img:not(.logo img) { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
@@ -180,9 +182,12 @@ body.lb-open { overflow: hidden; }
 .page a { color: var(--accent); }
 
 /* ---------- footer ---------- */
-.foot { text-align: center; color: #9a9a9a; font-size: 13px; font-style: italic; padding: 34px 16px 40px; }
+/* One small, faded line tucked into the bottom-right corner. */
+.foot { margin-top: auto; padding: 32px var(--pad) 14px; text-align: right; color: var(--soft); font-size: 12px; line-height: 1.5; opacity: .6; transition: opacity .2s; }
+.foot:hover { opacity: .95; }
 .foot p { margin: 0; }
-.foot .c { font-style: normal; color: #bdbdbd; margin-top: 4px; }
+.foot .c { white-space: nowrap; margin-left: 6px; }
+@media (max-width: 720px) { .foot { text-align: center; } }
 
 @media (prefers-reduced-motion: reduce) {
   .car { scroll-behavior: auto; }

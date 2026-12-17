@@ -47,6 +47,12 @@ def main():
     for name, rel in heroes.items():
         im, icc = bp.load(os.path.join(src, rel))
         bp.save_sizes(im, icc, os.path.join(bp.ROOT, "photos", "heroes"), name + ".jpg")
+        # The home page's region tiles are 3:4 and most heroes are wide panoramas, so a tile
+        # shows only a narrow middle slice. A centre crop from the full image keeps it sharp.
+        w, h = im.size
+        cw, ch = min(w, round(h * 3 / 4)), min(h, round(w * 4 / 3))
+        tile = im.crop(((w - cw) // 2, (h - ch) // 2, (w - cw) // 2 + cw, (h - ch) // 2 + ch))
+        bp.save_sizes(tile, icc, os.path.join(bp.ROOT, "photos", "heroes"), name + ".jpg", {"tile": 1200})
         palettes[name] = bp.palette(im)
         print(f"hero {name}: {palettes[name]}")
 

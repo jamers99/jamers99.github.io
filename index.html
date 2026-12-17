@@ -38,7 +38,7 @@ redirect_from: /home
     {%- assign regions = site.regions | sort: "order" %}
     {%- for r in regions %}
       {%- capture line %}{{ r.albums.size }} album{% if r.albums.size != 1 %}s{% endif %}{% endcapture %}
-      {%- assign img = "/photos/heroes/md/" | append: r.slug | append: ".jpg" %}
+      {%- assign img = "/photos/heroes/tile/" | append: r.slug | append: ".jpg" %}
       {% include tile.html url=r.url title=r.title line=line img=img pal=r.palette %}
     {%- endfor %}
     </div>

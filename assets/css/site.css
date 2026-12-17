@@ -34,7 +34,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 .social { display: flex; gap: 14px; justify-content: flex-end; }
 .social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; display: block; }
 .hdr.over { position: absolute; inset: 0 0 auto; z-index: 2; }
-.hdr.over nav a, .hdr.over .social a { color: #ffffffd0; text-shadow: 0 0 14px #0007; }
+.hdr.over nav a, .hdr.over .social a { color: #ffffffd8; text-shadow: 0 0 18px #0003; }
 .hdr.over nav a[aria-current] { color: #fff; }
 @media (max-width: 720px) {
   .hdr { grid-template-columns: 1fr; justify-items: center; gap: 10px; padding-top: 14px; }

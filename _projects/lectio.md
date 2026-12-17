@@ -20,8 +20,7 @@ facts:
 
 ## Why I built it
 
-Write: what you wanted from a Bible reader on Linux.
-{: .todo}
+I was studying and got annoyed at the online offerings for reading and studying the Bible. A few hours later and I had an app that feels quite optimized to me, yet intuitive and even has few features I wanted in other Bible apps!
 
 ## What it does
 

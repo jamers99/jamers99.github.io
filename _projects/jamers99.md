@@ -2,9 +2,9 @@
 title: jamers99.com
 order: 3
 tag: This site
-line: Why I left Adobe for Linux, and how this site is built.
-short: Leaving Adobe for Linux, and this site
-description: Why I moved my photos off Adobe Portfolio, and how this site is built.
+line: Why I left Adobe, and how this site was built.
+short: Leaving Adobe to build my own site
+description: Why I moved my photos off Adobe Portfolio, and how this site was built.
 tile: /assets/projects/jamers99-tile.jpg
 image: /assets/projects/jamers99-share.jpg
 palette: {ground: "#1c1719", accent: "#d9b8c0", soft: "#bfb3b6"}
@@ -17,15 +17,11 @@ links:
 
 ## Leaving Adobe
 
-Write: moving to Linux (Omarchy), where Adobe's apps don't run, so paying for Creative Cloud stopped making sense. The portfolio was the last thing keeping you there.
-{: .todo}
+I took a sip of the DHH koolaid and when Omarchy Quattro came out, I finally took the leap to Linux. I set up a dual boot on my Microsoft Surface Laptop Studio 2, and expected to bounce back and forth for a bit. But after a few days, I was sold, and went back to Windows only for a few apps: Concepts (a fantastic drawing app, but haven't needed it much recently) and Adobe Lightroom.
 
-## Getting the photos out
+Luckly, just as I was switching over, an open-source Lightroom alternative was growing; RapidRAW. Trying it out I found I actually prefered it over Lightroom! It was faster and simpler, but still had all the power of Lightroom. A few of the kinks got worked out recently and I've fully switched to it. 
 
-A script crawled the old site and saved all 425 photos with their order, captions and URLs, so nothing was lost and every old link still works.
-
-Write: anything else about the move.
-{: .todo}
+That left this site, which was hosted in Adobe Portfolio. A few prompts later, and sifting through a lot of different design options, I had my own site fully migrated from Adobe. We really [can fix everything](https://wecanfixeverything.com/).
 
 ## How it works
 
@@ -33,4 +29,5 @@ A Jekyll site on GitHub Pages. A small script makes three sizes of each photo an
 
 ## Made on Linux
 
-[Lectio](/projects/lectio) is the other thing I've built since switching.
+[Lectio](/projects/lectio) is the other thing I've built since switching. Better app for my needs than any of the Windows options I used to use.
+See [GitHub](https://github.com/jamers99) for [even](https://github.com/jamers99/swipedial) [more](https://github.com/jamers99/simple-lights) [little](https://github.com/jamers99/iptsd) [things](https://github.com/jamers99/omarchy-giphy) I've worked on since.

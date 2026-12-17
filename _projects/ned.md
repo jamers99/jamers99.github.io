@@ -19,12 +19,14 @@ facts:
 
 ## Why I built it
 
-Write: what you were using before, and what you wanted instead.
-{: .todo}
+When our baby was born, we wanted an app to help us track diapers, feeds, and sleep. We found Nara, and it was pretty great, until they started charging $7 a month. I thought I could build a more tailored, simple, and overall better app that could probably be hosted for free. All that turned out to be true, and that's what Ned is.
+
+Have a baby yourself? Use it for free at [ned-baby.azurewebsites.net](https://ned-baby.azurewebsites.net) - please excuse the primative url :D
 
 ## What it does
 
-- One goal: help the baby sleep well.
-- Every tap shows instantly and works offline. The server only syncs and backs up.
+- The main goal focuses on helping the baby sleep well.
+- My wife likes pretty things so it's aesthetically pleasing.
+- It works offline and feels native. The server syncs and backs up in the background.
 - One-handed at 3am: big targets, almost no typing, and from bedtime to morning the whole app goes near-black with dim warm text.
-- Two parents share one log through an invite code.
+- Two parents can share one log through an invite code.

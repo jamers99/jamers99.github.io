@@ -111,7 +111,7 @@ The current site, finished properly, with colours taken from the photos:
 1. **Projects:** list Ned (it's a family app), and what are plain-transit, new-vision-for-health, hb-vision-theatre, home-planner and productivity? How much can the Benevia page say?
 2. **About:** how personal? Keep the faith line from the home page, add a short bio, contact details?
 3. **Home text:** keep the current welcome and I Corinthians 13 lines, or rewrite for the broader site?
-4. **Social links:** the new header has Instagram, YouTube and GitHub; Twitter/X is left off. Add it back, or add email or LinkedIn?
+4. **Social links:** the header has Instagram, YouTube, GitHub and LinkedIn; Twitter/X is left off. Add it back? (No email on the site: decided Dec 2026.)
 5. **Albums:** any to drop, merge or reorder? Iskanderkul has only 2 photos and Monte Cristo has 5.
 6. **Logo:** keep the PNG name logo, or set the name in type?
 7. Where is the domain registered?

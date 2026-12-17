@@ -7,7 +7,7 @@ short: My day job
 description: My day job as the CTO of Benevia.
 # Benevia's own brand (benevia.software, DESIGN.md): Ink ground, Kiln Orange accent, Tide Teal text.
 palette: {ground: "#071319", accent: "#cc6934", soft: "#91b0b3"}
-banner: {logo: /assets/projects/benevia-logo.svg, ground: "#14384b", glow: "#276c91", glow2: "#cc6934"}
+banner: {logo: /assets/projects/benevia-logo.svg, ground: "#14384b", glow: "#276c91", glow2: "#cc6934", dots: true}
 font: Signika
 tile: /assets/projects/benevia-tile.jpg
 image: /assets/projects/benevia-share.jpg

@@ -8,8 +8,8 @@ description: An interactive timeline and story map of the Bible, with a page for
 tile: /assets/projects/biblia-chronos-tile.jpg
 image: /assets/projects/biblia-chronos-share.jpg
 palette: {ground: "#1a1915", accent: "#d2b48c", soft: "#b9b0a3"}
-# The app's own colours: dark paper, a soft gold glow, a rust glow, and its icon drawn out as a timeline.
-banner: {logo: /assets/projects/biblia-chronos-logo.svg, art: /assets/projects/biblia-chronos-banner.svg, ground: "#1d1b18", glow: "#c9a46a4d", glow2: "#8f3a22d4"}
+# The app's own colours: dark paper, a soft gold glow, and its icon drawn out as a timeline.
+banner: {logo: /assets/projects/biblia-chronos-logo.svg, art: /assets/projects/biblia-chronos-banner.svg, ground: "#1d1b18", glow: "#c9a46a4d"}
 links:
   - {label: Visit bibliachronos.org, url: "https://bibliachronos.org"}
   - {label: Source on GitHub, url: "https://github.com/jamers99/biblia-chronos"}

@@ -1,4 +1,4 @@
-// jamers99.com: the photo viewer, the projects carousel and the photo guard. The site works without it.
+// jamers99.com: the photo viewer, the carousels, the photo guard and the dimming header photo. The site works without it.
 
 // ---------- photo guard ----------
 // No right-click menu or dragging on images, as on the old Adobe site. It only deters
@@ -91,3 +91,19 @@ document.querySelectorAll(".car").forEach((car) => {
   car.addEventListener("scroll", update, { passive: true });
   new ResizeObserver(update).observe(car);
 });
+
+// ---------- header photo ----------
+// The photo stays behind the whole page; it dims to the page's ground as you scroll, quicker on the
+// shorter region headers, and never quite all the way, so it's still faintly there behind the page.
+(() => {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  const reach = hero.classList.contains("short") ? 0.45 : 0.75;
+  let queued = false;
+  const dim = () => {
+    queued = false;
+    document.body.style.setProperty("--dim", Math.min(0.86, scrollY / (innerHeight * reach)).toFixed(3));
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(dim); } }, { passive: true });
+  dim();
+})();

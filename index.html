@@ -2,20 +2,12 @@
 layout: default
 redirect_from: /home
 ---
-{% include hero.html name="home" title="Welcome" line="…to where I share a few of the photos I've captured, and a few things I've built, along the way." alt="A lone fir against a pink dusk sky over misty ridges" %}
+{%- capture more %}
+<p>It's probably already outdated. But last I checked, I was learning how to be a husband, dad, and CTO while taking photos of cool places and starting a lot of projects of which few made to the finish line. Oh and I like Linux now?</p>
+<blockquote>"If I ____, but didn't love others, I would be nothing."<cite>I Corinthians 13</cite></blockquote>
+{%- endcapture %}
+{% include hero.html name="home" title="Welcome" line="…to a blip on the internet where I feel the need to share things I care about." more=more alt="A lone fir against a pink dusk sky over misty ridges" peek=true %}
 <main>
-  <div class="intro">
-    <div>
-      <h2>By trade</h2>
-      <p>Software developer at <a href="/projects/benevia">Benevia</a>. In my own time I build things like <a href="/projects/biblia-chronos">Biblia Chronos</a> and small tools for Linux.</p>
-    </div>
-    <div>
-      <h2>By hobby</h2>
-      <p>"Oh the places you'll go..." Travel, photography, and work have taken me to places that make me more grateful for the awesome God I serve.</p>
-      <p class="ref">I Corinthians 13</p>
-    </div>
-  </div>
-
   <section class="blk">
     <div class="sh">
       <h2>Photography</h2>

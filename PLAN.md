@@ -43,7 +43,7 @@ Mockups: https://claude.ai/artifact/1qctBcN3XPq3tpR2XYPKR5 (earlier rounds are i
 
 The current site, finished properly, with colours taken from the photos:
 
-- **Kept from the old site:** charcoal background (#1f1f1f), full-screen dusk hero with "Welcome", the `jamers99` wordmark centred in the header, edge-to-edge photo mosaics, the footer note.
+- **Kept from the old site:** charcoal background (#1f1f1f), full-screen dusk hero with "Welcome" (the photo stays still behind the whole page and dims as you scroll, with no gradient edge; square tiles), the `jamers99` wordmark centred in the header, edge-to-edge photo mosaics, the footer note.
 - **Type and logo (Dec 2026):** headings in Fraunces with its soft, rounded ends (SOFT 100), body in Inter. The logo is redrawn in the same face as a vector (`assets/img/logo.svg`): Fraunces Black, packed tight like the old PNG, the 99 dropped and squeezed, with thin cut-out gaps where letters nest. The favicon is its j in pink.
 - **Colours from photos:** each region, album and project page samples a palette from its lead photo or screenshot (a dark ground, a readable accent, a soft text colour) and sets three CSS variables. No colour codes are shown on the page. Any page can override its palette in front matter.
 - **Home:** hero, then "By trade" / "By hobby", then Projects and Photography as matching rows of tall tiles, each tinted by its image. Projects is a carousel when there are more than four.

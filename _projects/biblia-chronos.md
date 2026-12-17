@@ -1,7 +1,6 @@
 ---
 title: Biblia Chronos
 order: 1
-tag: Featured
 line: "Explore the story of Scripture: an interactive timeline, a story map, and a page for every person, place and event."
 short: The story of Scripture on a timeline and a map
 description: An interactive timeline and story map of the Bible, with a page for every person, place and event.

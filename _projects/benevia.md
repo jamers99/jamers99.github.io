@@ -1,7 +1,6 @@
 ---
 title: Benevia Software
 order: 2
-tag: Work
 line: "My work at Benevia growing as CTO"
 short: My day job
 description: My day job as the CTO of Benevia.

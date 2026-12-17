@@ -81,7 +81,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; lett
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .tile:hover img { transform: scale(1.04); }
 .tile .initial { position: absolute; inset: 0 0 22% 0; display: grid; place-items: center; font: italic 300 clamp(120px, 16vw, 230px)/1 var(--serif); color: var(--accent); opacity: .22; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 14%, #0000), #0000 65%); }
-.tile em { position: absolute; top: 10px; left: 10px; font: 500 12px/1 Inter, sans-serif; font-style: normal; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: color-mix(in srgb, var(--ground) 80%, #0000); padding: 6px 9px; border-radius: 999px; }
 .tile .t { position: absolute; inset: auto 0 0; padding: 70px 14px 14px; background: linear-gradient(#0000, color-mix(in srgb, var(--ground) 94%, #0000) 62%); font: 500 26px/1.08 var(--serif); letter-spacing: -.01em; color: var(--accent); }
 .tile small { display: block; font: 14px/1.35 Inter, sans-serif; color: #dcdcdc; margin-top: 6px; }
 @media (max-width: 860px) {

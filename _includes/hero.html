@@ -1,7 +1,9 @@
 {%- comment -%} A full-width photo with the header over it. Params: name (photos/heroes/<name>.jpg), title, line, short, alt {%- endcomment -%}
+{%- comment -%} _data/heroes.yml has each size's real width; a portrait hero is narrower than its size name. {%- endcomment -%}
+{%- assign w = site.data.heroes[include.name] -%}
 <div class="hero{% if include.short %} short{% endif %}">
   <img src="/photos/heroes/md/{{ include.name }}.jpg"
-       srcset="/photos/heroes/sm/{{ include.name }}.jpg 600w, /photos/heroes/md/{{ include.name }}.jpg 1200w, /photos/heroes/lg/{{ include.name }}.jpg 2000w"
+       srcset="/photos/heroes/sm/{{ include.name }}.jpg {{ w[0] | default: 600 }}w, /photos/heroes/md/{{ include.name }}.jpg {{ w[1] | default: 1200 }}w, /photos/heroes/lg/{{ include.name }}.jpg {{ w[2] | default: 2000 }}w"
        sizes="100vw" alt="{{ include.alt }}" fetchpriority="high">
   {% include header.html over=true %}
   <div class="hero-c">

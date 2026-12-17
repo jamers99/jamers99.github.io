@@ -1,0 +1,7 @@
+# The real pixel widths of each hero size (sm, md, lg), for the hero's srcset. Written by
+# tools/import-old-site.py; a hero that's taller than wide, like home, is narrower than its size name.
+asia: [600, 1200, 2000]
+europe: [600, 1200, 2000]
+home: [401, 802, 1336]
+more: [600, 1200, 1820]
+washington: [600, 1200, 2000]

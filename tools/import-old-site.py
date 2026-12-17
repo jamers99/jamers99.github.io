@@ -43,7 +43,7 @@ def main():
     heroes = {"home": "_backgrounds/001.jpg", "washington": "_backgrounds/002.jpg",
               "asia": "_backgrounds/003.jpg", "europe": "_backgrounds/004.jpg",
               "more": "_covers/el-salvador.jpg"}
-    palettes = {}
+    palettes, widths = {}, {}
     for name, rel in heroes.items():
         im, icc = bp.load(os.path.join(src, rel))
         bp.save_sizes(im, icc, os.path.join(bp.ROOT, "photos", "heroes"), name + ".jpg")
@@ -54,7 +54,13 @@ def main():
         tile = im.crop(((w - cw) // 2, (h - ch) // 2, (w - cw) // 2 + cw, (h - ch) // 2 + ch))
         bp.save_sizes(tile, icc, os.path.join(bp.ROOT, "photos", "heroes"), name + ".jpg", {"tile": 1200})
         palettes[name] = bp.palette(im)
+        widths[name] = [min(w, round(w * edge / max(w, h))) for edge in bp.SIZES.values()]
         print(f"hero {name}: {palettes[name]}")
+    with open(os.path.join(bp.ROOT, "_data", "heroes.yml"), "w") as f:
+        f.write("# The real pixel widths of each hero size (sm, md, lg), for the hero's srcset. Written by\n"
+                "# tools/import-old-site.py; a hero that's taller than wide, like home, is narrower than its size name.\n")
+        for name in sorted(widths):
+            f.write(f"{name}: [{', '.join(map(str, widths[name]))}]\n")
 
     for i, r in enumerate(site["regions"], 1):
         slug = r["url"].strip("/")

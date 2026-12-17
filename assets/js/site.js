@@ -11,16 +11,24 @@ for (const type of ["contextmenu", "dragstart"]) {
 
 // ---------- lightbox ----------
 // Any <figure data-full="..."> opens full size. Arrows, swipe and Esc move through
-// the figures on the same page. Opening adds a history entry, so Back closes it.
+// the figures on the same page. The open photo's file name is in the URL (#012), so a
+// photo can be linked to. Opening adds a history entry, so Back closes it; moving between
+// photos only rewrites that entry.
 (() => {
   const lb = document.querySelector(".lb");
   if (!lb) return;
   const img = lb.querySelector("img"), cap = lb.querySelector(".lb-cap"), num = lb.querySelector(".lb-n");
   let figs = [], i = 0, opener = null, inHistory = false;
 
+  const all = () => [...document.querySelectorAll("figure[data-full]")];
+  const idOf = (f) => f.dataset.full.split("/").pop().replace(/\.\w+$/, "");
+  const byHash = () => location.hash.length > 1 && all().find((f) => idOf(f) === location.hash.slice(1));
+  const here = location.pathname + location.search;
+
   function show(n) {
     i = (n + figs.length) % figs.length;
     const f = figs[i];
+    if (!lb.hidden) history.replaceState(history.state, "", "#" + idOf(f));
     img.src = f.dataset.full;
     img.alt = f.querySelector("img")?.alt || "";
     cap.textContent = f.dataset.caption || "";
@@ -29,14 +37,19 @@ for (const type of ["contextmenu", "dragstart"]) {
     const next = figs[(i + 1) % figs.length];
     if (next) new Image().src = next.dataset.full;
   }
-  function open(f) {
-    figs = [...document.querySelectorAll("figure[data-full]")];
+  // how: "click" adds a history entry for the photo; "link" (the page was opened on a
+  // photo's URL) first turns the current entry into the plain page, so Back lands on the
+  // album; "forward" (Forward back onto a photo) reuses the entry that's already there.
+  function open(f, how = "click") {
+    figs = all();
     opener = f;
     show(figs.indexOf(f));
     lb.hidden = false;
     document.body.classList.add("lb-open");
     lb.querySelector(".lb-x").focus();
-    history.pushState({ lb: true }, "");
+    if (how === "link") history.replaceState(null, "", here);
+    if (how === "forward") history.replaceState({ lb: true }, "", "#" + idOf(f));
+    else history.pushState({ lb: true }, "", "#" + idOf(f));
     inHistory = true;
   }
   function close(fromBack) {
@@ -71,7 +84,11 @@ for (const type of ["contextmenu", "dragstart"]) {
     else if (e.key === "ArrowRight") show(i + 1);
     else if (e.key === "Tab") { e.preventDefault(); lb.querySelector(".lb-x").focus(); }
   });
-  addEventListener("popstate", () => close(true));
+  addEventListener("popstate", () => {
+    const f = byHash();
+    if (f && lb.hidden) open(f, "forward");
+    else if (!f) close(true);
+  });
   let x0 = null;
   lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener("touchend", (e) => {
@@ -81,7 +98,10 @@ for (const type of ["contextmenu", "dragstart"]) {
     x0 = null;
   });
   // Make photos reachable from the keyboard.
-  document.querySelectorAll("figure[data-full]").forEach((f) => { f.tabIndex = 0; f.setAttribute("role", "button"); });
+  all().forEach((f) => { f.tabIndex = 0; f.setAttribute("role", "button"); });
+  // Opened on a photo's link: show it.
+  const linked = byHash();
+  if (linked) open(linked, "link");
 })();
 
 // ---------- carousel ----------
